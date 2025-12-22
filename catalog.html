@@ -233,9 +233,31 @@
             transform: scale(1.1);
         }
 
-        /* Cursore personalizzato a forma di goccia nera */
+        /* Cursore normale ripristinato */
         body {
-            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="black" d="M12 2L13.5 4.5L11 5L12 2Z"/><path fill="black" d="M12 2L10.5 4.5L13 5L12 2Z"/><path fill="black" d="M12 5L16 7L15 9L12 8Z"/><path fill="black" d="M12 5L8 7L9 9L12 8Z"/><path fill="black" d="M12 8L17 10L16 13L12 11Z"/><path fill="black" d="M12 8L7 10L8 13L12 11Z"/><path fill="black" d="M12 11L18 12L17 15L12 13Z"/><path fill="black" d="M12 11L6 12L7 15L12 13Z"/><path fill="black" d="M12 13L16 16L15 18L12 16Z"/><path fill="black" d="M12 13L8 16L9 18L12 16Z"/><path fill="black" d="M12 16L13 19L11 20L12 16Z"/><path fill="black" d="M12 16L11 19L13 20L12 16Z"/></svg>') 12 12, pointer;
+            cursor: pointer;
+        }
+
+        /* Piolo della ruota fissato in alto che oscilla */
+        .wheel-pointer {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Oscillazione del piolo quando la ruota è attiva */
+        @keyframes pointerMadness {
+            0%, 100% { transform: translateX(-50%) rotate(-10deg); }
+            25% { transform: translateX(-50%) rotate(10deg); }
+            50% { transform: translateX(-50%) rotate(-15deg); }
+            75% { transform: translateX(-50%) rotate(15deg); }
+        }
+
+        .wheel-active .wheel-pointer {
+            animation: pointerMadness 0.15s ease-in-out infinite;
         }
 
         /* Pulsante ruota della fortuna */
@@ -259,6 +281,7 @@
             z-index: 1000;
             animation: gradientFlow 4s ease-in-out infinite, colorFloat 3s ease-in-out infinite;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
         }
@@ -274,6 +297,20 @@
 
         .fortune-wheel-button.selected {
             animation: selectedColorPulse 1s ease-in-out infinite;
+        }
+
+        .wheel-svg {
+            transition: transform 0.1s linear;
+        }
+
+        .wheel-active .wheel-svg {
+            animation: wheelSpin 0.5s linear infinite;
+        }
+
+        /* Animazione rotazione ruota */
+        @keyframes wheelSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         /* Nuove animazioni senza rotazione */
@@ -442,10 +479,16 @@
     
     <!-- Pulsante ruota della fortuna -->
     <button class="fortune-wheel-button" onclick="activateFortuneWheel()">
-        <svg width="6rem" height="6rem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Piolo centrale in alto -->
-            <path d="M12 1 L13.5 3.5 L10.5 3.5 Z" fill="#000"/>
-            
+        <div class="wheel-pointer">
+            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Piolo grande che punta verso il basso (punta in basso) -->
+                <path d="M12 22 L10 18L14 18Z" fill="#000"/>
+                <path d="M12 18L12 6L9 10L15 10Z" fill="#000"/>
+                <circle cx="12" cy="20" r="1.5" fill="#000"/>
+            </svg>
+        </div>
+        
+        <svg class="wheel-svg" width="6rem" height="6rem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <!-- Ruota della fortuna con settori colorati -->
             <circle cx="12" cy="12" r="8" fill="none" stroke="#333" stroke-width="1"/>
             
@@ -498,49 +541,49 @@
     <div class="container">
         <!-- Griglia catalogo 8 elementi -->
         <div class="products-grid">
-            <div class="product-card" id="card-0" onclick="navigateToPage('skincare-tisana.html')">
+            <div class="product-card" id="card-0" data-page="skincare-tisana.html">
                 <div class="product-icon">💆‍♀️ 🍵</div>
                 <h3 class="product-title">Skincare e tisana</h3>
                 <p class="product-description">Curtigghio e Schiticchio</p>
             </div>
             
-            <div class="product-card" id="card-1" onclick="navigateToPage('carte-contro-perdizione.html')">
+            <div class="product-card" id="card-1" data-page="carte-contro-perdizione.html">
                 <div class="product-icon">🎴</div>
                 <h3 class="product-title">Carte Contro la Perdizione</h3>
                 <p class="product-description">Gioco di carte diabolico</p>
             </div>
             
-            <div class="product-card" id="card-2" onclick="navigateToPage('karaoke.html')">
+            <div class="product-card" id="card-2" data-page="karaoke.html">
                 <div class="product-icon">🎤 🔊</div>
                 <h3 class="product-title">Karaoke</h3>
                 <p class="product-description">Canta le tue canzoni preferite!</p>
             </div>
             
-            <div class="product-card" id="card-3" onclick="navigateToPage('avanti-altro.html')">
+            <div class="product-card" id="card-3" data-page="avanti-altro.html">
                 <div class="product-icon">👥</div>
                 <h3 class="product-title">Avanti un altro</h3>
                 <p class="product-description">Questione di intesa (vincente)!</p>
             </div>
             
-            <div class="product-card" id="card-4" onclick="navigateToPage('gioco-da-tavolo.html')">
+            <div class="product-card" id="card-4" data-page="gioco-da-tavolo.html">
                 <div class="product-icon">♟️</div>
                 <h3 class="product-title">Gioco da tavolo<br>(a scelta)</h3>
                 <p class="product-description">Zombiecide? 🧟🧟‍♀️🧟‍♂️</p>
             </div>
             
-            <div class="product-card" id="card-5" onclick="navigateToPage('gioco-del-3.html')">
+            <div class="product-card" id="card-5" data-page="gioco-del-3.html">
                 <div class="product-icon">🍺 🍺</div>
                 <h3 class="product-title">Gioco del 3</h3>
                 <p class="product-description">Se il fegato regge!</p>
             </div>
             
-            <div class="product-card" id="card-6" onclick="navigateToPage('left-right-dilemma.html')">
+            <div class="product-card" id="card-6" data-page="left-right-dilemma.html">
                 <div class="product-icon">⬅️ ➡️</div>
                 <h3 class="product-title">Left-Right Dilemma</h3>
                 <p class="product-description">Vediamo quanto ci conosciamo!</p>
             </div>
             
-            <div class="product-card" id="card-7" onclick="navigateToPage('nanna.html')">
+            <div class="product-card" id="card-7" data-page="nanna.html">
                 <div class="product-icon">🛌 🌙</div>
                 <h3 class="product-title">Nanna!</h3>
                 <p class="product-description">Vediamo chi sarà scelto da Innocenza! 🐱</p>
@@ -553,6 +596,11 @@
         let wheelActive = false;
         let selectedCard = null;
         
+        // Stato globale per il triple click su carte completate
+        let lastClickedCard = null;
+        let clickCount = 0;
+        let clickTimer = null;
+        
         // Inizializzazione
         document.addEventListener('DOMContentLoaded', function() {
             loadCompletedStates();
@@ -562,6 +610,12 @@
         
         // Carica gli stati completati dai cookie
         function loadCompletedStates() {
+            // Prima rimuovi tutte le classi completed
+            document.querySelectorAll('.product-card.completed').forEach(card => {
+                card.classList.remove('completed');
+            });
+            
+            // Poi aggiungi solo quelle presenti nei cookie
             const completedCards = getCookie('completedCards');
             if (completedCards) {
                 const cardIds = completedCards.split(',');
@@ -581,7 +635,13 @@
 
             if (!cardIds.includes(cardId)) {
                 cardIds.push(cardId);
-                setCookie('completedCards', cardIds.join(','), 365); // Scade tra 1 anno
+                setCookie('completedCards', cardIds.join(','), 1); // Scade tra 1 anno
+                
+                // Rimuovi l'onclick dalla carta completata
+                const card = document.getElementById(cardId);
+                if (card) {
+                    card.removeAttribute('onclick');
+                }
             }
         }
 
@@ -593,7 +653,9 @@
             const index = cardIds.indexOf(cardId);
             if (index > -1) {
                 cardIds.splice(index, 1);
-                setCookie('completedCards', cardIds.join(','), 365); // Scade tra 1 anno
+                setCookie('completedCards', cardIds.join(','), 1); // Scade tra 1 anno
+                
+                // La carta resettata è già configurata correttamente con data-page
             }
         }
         
@@ -601,11 +663,16 @@
         function setupCardClickHandlers() {
             const cards = document.querySelectorAll('.product-card');
             cards.forEach(card => {
-                let clickCount = 0;
-                let clickTimer;
-
                 card.addEventListener('click', function(e) {
                     e.preventDefault();
+
+                    const cardId = this.id;
+
+                    // Se cambio carta, resetta il contatore
+                    if (lastClickedCard !== cardId) {
+                        clickCount = 0;
+                        lastClickedCard = cardId;
+                    }
 
                     clickCount++;
 
@@ -613,24 +680,39 @@
                     clearTimeout(clickTimer);
                     clickTimer = setTimeout(() => {
                         clickCount = 0;
+                        lastClickedCard = null;
                     }, 500); // Reset dopo 500ms
 
-                    // Triplo click per reset
-                    if (clickCount === 3) {
-                        const cardId = this.id;
-                        if (this.classList.contains('completed')) {
-                            // Rimuovi stato completato
+                    // Se la carta è completata, blocca tutto tranne il triplo click
+                    if (this.classList.contains('completed')) {
+                        // Solo il triplo click funziona per le carte completate
+                        if (clickCount === 3) {
+                            // Rimuovi immediatamente la classe completed
                             this.classList.remove('completed');
+                            
+                            // Rimuovi dai cookie
                             removeCompletedState(cardId);
-                            console.log(`🔄 Stato resettato per: ${cardId}`);
+                            
+                            console.log(`🔄 Stato resettato per: ${cardId}. Carta ora disponibile per la selezione.`);
+                            loadCompletedStates();
+                            // Forza la sincronizzazione dello stato
+                            setTimeout(() => {
+                                loadCompletedStates(); // Ricarica lo stato per sincronizzare
+                                const card = document.getElementById(cardId);
+                                if (card && !card.classList.contains('completed')) {
+                                    console.log(`✅ ${cardId} verificata e disponibile per la selezione`);
+                                }
+                            }, 50);
+                            
+                            clickCount = 0;
+                            lastClickedCard = null;
                         }
-                        clickCount = 0;
-                        return;
+                        return; // Blocca tutto il resto
                     }
 
+                    // Carta non completata: comportamento normale
                     // Click normale per navigazione
                     if (clickCount === 1) {
-                        const cardId = this.id;
                         const cardTitle = this.querySelector('.product-title').textContent;
 
                         // Salva lo stato come completato
@@ -638,7 +720,7 @@
                         saveCompletedState(cardId);
 
                         // Naviga alla pagina
-                        const pageName = this.onclick.toString().match(/'([^']+)'/)[1];
+                        const pageName = this.getAttribute('data-page');
                         setTimeout(() => {
                             navigateToPage(pageName);
                         }, 300);
@@ -658,39 +740,67 @@
             wheelActive = true;
             const wheelButton = document.querySelector('.fortune-wheel-button');
             wheelButton.classList.add('selected');
+            
+            // Attiva l'oscillazione del piolo e la rotazione della ruota
+            wheelButton.classList.add('wheel-active');
 
-            // Ottieni caselle disponibili per lampeggiamento (tutte tranne quelle completate)
-            const flashingCards = [];
-            for (let i = 0; i <= 7; i++) {
-                const card = document.getElementById(`card-${i}`);
-                if (card && !card.classList.contains('completed')) {
-                    flashingCards.push(card);
+            // Rimuovi la classe selected da tutte le product-card
+            document.querySelectorAll('.product-card.selected').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            // Ricarica lo stato dai cookie per assicurarsi che sia aggiornato
+            loadCompletedStates();
+
+            // Forza un breve delay per assicurare che lo stato sia sincronizzato
+            setTimeout(() => {
+                // Ottieni caselle disponibili per lampeggiamento (tutte tranne quelle completate)
+                const flashingCards = [];
+                for (let i = 0; i <= 7; i++) {
+                    const card = document.getElementById(`card-${i}`);
+                    if (card && !card.classList.contains('completed')) {
+                        flashingCards.push(card);
+                    }
                 }
-            }
 
-            // Ottieni caselle disponibili per selezione (0-6, escludendo la nanna card-7)
-            const selectableCards = [];
-            for (let i = 0; i <= 6; i++) {
-                const card = document.getElementById(`card-${i}`);
-                if (card && !card.classList.contains('completed')) {
-                    selectableCards.push(card);
+                // Ottieni caselle disponibili per selezione (0-6, escludendo la nanna card-7)
+                const selectableCards = [];
+                for (let i = 0; i <= 6; i++) {
+                    const card = document.getElementById(`card-${i}`);
+                    if (card && !card.classList.contains('completed')) {
+                        selectableCards.push(card);
+                    }
                 }
-            }
 
-            if (selectableCards.length === 0) {
-                alert('Tutte le attività sono state completate! 🎉');
-                stopFortuneWheel();
-                return;
-            }
+                console.log(`🎰 Ruota attivata: ${flashingCards.length} carte per lampeggiamento, ${selectableCards.length} per selezione`);
 
-            // Avvia il processo di selezione intermittente
-            startSelectionProcess(flashingCards, selectableCards);
+                // Debug: mostra lo stato di tutte le carte
+                const allCards = [];
+                for (let i = 0; i <= 7; i++) {
+                    const card = document.getElementById(`card-${i}`);
+                    if (card) {
+                        const isCompleted = card.classList.contains('completed');
+                        const title = card.querySelector('.product-title').textContent;
+                        allCards.push(`${i}: ${title} - ${isCompleted ? 'COMPLETATA' : 'DISPONIBILE'}`);
+                    }
+                }
+                console.log('📊 Stato carte:', allCards.join(', '));
+
+                if (selectableCards.length === 0) {
+                    alert('Tutte le attività sono state completate! 🎉');
+                    stopFortuneWheel();
+                    return;
+                }
+
+                // Avvia il processo di selezione intermittente
+                startSelectionProcess(flashingCards, selectableCards);
+            }, 150);
         }
         
         // Avvia il processo di selezione intermittente
         function startSelectionProcess(flashingCards, selectableCards) {
-            let currentIndex = 0;
-            const maxCycles = 8; // Numero di cicli di lampeggiamento
+            let lastSelectedIndex = -1; // Traccia l'ultima carta selezionata
+            const maxCycles = 16; // Numero di cicli di lampeggiamento
             let cyclesCompleted = 0;
             
             const selectionInterval = setInterval(() => {
@@ -699,11 +809,18 @@
                     card.classList.remove('flashing');
                 });
                 
-                // Aggiungi flashing alla casella corrente
-                flashingCards[currentIndex].classList.add('flashing');
+                // Seleziona una carta casuale diversa dalla precedente
+                let randomIndex;
+                do {
+                    randomIndex = Math.floor(Math.random() * flashingCards.length);
+                } while (randomIndex === lastSelectedIndex && flashingCards.length > 1);
                 
-                // Incrementa l'indice
-                currentIndex = (currentIndex + 1) % flashingCards.length;
+                // Aggiungi flashing alla casella selezionata
+                flashingCards[randomIndex].classList.add('flashing');
+                
+                // Aggiorna l'ultima carta selezionata
+                lastSelectedIndex = randomIndex;
+                
                 cyclesCompleted++;
                 
                 // Se abbiamo completato abbastanza cicli, seleziona la casella finale
@@ -736,6 +853,7 @@
             wheelActive = false;
             const wheelButton = document.querySelector('.fortune-wheel-button');
             wheelButton.classList.remove('selected');
+            wheelButton.classList.remove('wheel-active');
         }
         
         // Torna alla pagina precedente
@@ -788,10 +906,10 @@
                         selected.classList.remove('selected');
                     });
                     
-                    this.style.animation = 'none';
-                    setTimeout(() => {
-                        this.style.animation = 'cardFloat 6s ease-in-out infinite';
-                    }, 100);
+                    // this.style.animation = 'none';
+                    // setTimeout(() => {
+                    //     this.style.animation = 'cardFloat 6s ease-in-out infinite';
+                    // }, 100);
                 });
             });
         });
