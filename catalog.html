@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogo - Pigiama Party</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome per icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛌</text></svg>">
+    
+    <style>
+        /* Reset e base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', cursive;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Background con pattern */
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 2px, transparent 2px);
+            background-size: 50px 50px;
+            animation: patternMove 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes patternMove {
+            0% { background-position: 0 0, 25px 25px; }
+            100% { background-position: 50px 50px, 75px 75px; }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .main-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #fff, #f0f0f0, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3)); }
+            100% { filter: drop-shadow(2px 2px 20px rgba(255, 255, 255, 0.8)); }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Container principale */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Sezioni catalogo */
+        .catalog-section {
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+            border-radius: 2px;
+        }
+
+        /* Griglia prodotti - file da 4 */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Card prodotto */
+        .product-card {
+            background: rgba(255, 255, 255, 0.1);
+            background-image: url('images/placeholder-bg.jpg'); /* Predisposto per immagine di sfondo */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 20px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+            animation: cardFloat 6s ease-in-out infinite;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Overlay scuro per leggibilità del testo */
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            z-index: 1;
+        }
+        
+        /* Contenuto sopra l'overlay */
+        .product-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-card:nth-child(2n) {
+            animation-delay: 2s;
+        }
+
+        .product-card:nth-child(3n) {
+            animation-delay: 4s;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Pulsante indietro */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 0.5rem;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* Cursore personalizzato a forma di goccia nera */
+        body {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="black" d="M12 2L13.5 4.5L11 5L12 2Z"/><path fill="black" d="M12 2L10.5 4.5L13 5L12 2Z"/><path fill="black" d="M12 5L16 7L15 9L12 8Z"/><path fill="black" d="M12 5L8 7L9 9L12 8Z"/><path fill="black" d="M12 8L17 10L16 13L12 11Z"/><path fill="black" d="M12 8L7 10L8 13L12 11Z"/><path fill="black" d="M12 11L18 12L17 15L12 13Z"/><path fill="black" d="M12 11L6 12L7 15L12 13Z"/><path fill="black" d="M12 13L16 16L15 18L12 16Z"/><path fill="black" d="M12 13L8 16L9 18L12 16Z"/><path fill="black" d="M12 16L13 19L11 20L12 16Z"/><path fill="black" d="M12 16L11 19L13 20L12 16Z"/></svg>') 12 12, pointer;
+        }
+
+        /* Pulsante ruota della fortuna */
+        .fortune-wheel-button {
+            position: fixed;
+            top: 2.5rem;
+            right: 2.5rem;
+            background: linear-gradient(45deg, #f39c12, #e74c3c, #9b59b6, #3498db, #2ecc71, #f39c12);
+            background-size: 420% 420%;
+            border: none;
+            padding: 0.5rem;
+            width: 8rem;
+            height: 8rem;
+            border-radius: 50%;
+            color: white;
+            cursor: inherit;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            z-index: 1000;
+            animation: gradientFlow 4s ease-in-out infinite, colorFloat 3s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fortune-wheel-button:hover {
+            transform: scale(1.1);
+            animation: colorPulse 0.6s ease-in-out infinite alternate;
+        }
+
+        .fortune-wheel-button:active {
+            transform: scale(0.95);
+        }
+
+        .fortune-wheel-button.selected {
+            animation: selectedColorPulse 1s ease-in-out infinite;
+        }
+
+        /* Nuove animazioni senza rotazione */
+        @keyframes gradientFlow {
+            0% { background-position: 3% 50%; }
+            50% { background-position: 97% 50%; }
+            100% { background-position: 3% 50%; }
+        }
+
+        @keyframes colorFloat {
+            0%, 100% { 
+                transform: translateY(0px);
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 
+                           0 0 10px rgba(243, 156, 18, 0.3);
+            }
+            50% { 
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 
+                           0 0 20px rgba(243, 156, 18, 0.6);
+            }
+        }
+
+        @keyframes colorPulse {
+            0% { 
+                filter: brightness(1);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 
+                           0 0 15px rgba(243, 156, 18, 0.8);
+            }
+            100% { 
+                filter: brightness(1.3);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 
+                           0 0 25px rgba(243, 156, 18, 1);
+            }
+        }
+
+        @keyframes selectedColorPulse {
+            0%, 100% { 
+                filter: brightness(1.2);
+                box-shadow: 0 0 20px rgba(243, 156, 18, 0.8),
+                           0 0 40px rgba(243, 156, 18, 0.4);
+                transform: scale(1.1);
+            }
+            50% { 
+                filter: brightness(1.5);
+                box-shadow: 0 0 30px rgba(243, 156, 18, 1),
+                           0 0 60px rgba(243, 156, 18, 0.6);
+                transform: scale(1.15);
+            }
+        }
+
+        /* Caselle completate (scurite) */
+        .product-card.completed {
+            background: rgba(0, 0, 0, 0.7);
+            background-image: none;
+        }
+
+        .product-card.completed::before {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .product-card.completed .product-title {
+            color: #888;
+        }
+
+        .product-card.completed .product-description {
+            color: #666;
+        }
+
+        .product-card.completed .product-icon {
+            filter: grayscale(1) brightness(0.5);
+        }
+
+        /* Lampeggiamento per selezione */
+        .product-card.flashing {
+            animation: flashEffect 0.5s ease-in-out;
+        }
+
+        @keyframes flashEffect {
+            0%, 100% { 
+                background: rgba(255, 255, 255, 0.1);
+                transform: scale(1);
+            }
+            50% { 
+                background: rgba(255, 255, 0, 0.6);
+                transform: scale(1.05);
+            }
+        }
+
+        /* Lampeggiamento per selezione finale */
+        .product-card.selected {
+            animation: finalSelect 1s ease-in-out infinite;
+        }
+
+        @keyframes finalSelect {
+            0%, 100% { 
+                background: rgba(255, 215, 0, 0.3);
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            }
+            50% { 
+                background: rgba(255, 215, 0, 0.6);
+                transform: scale(1.02);
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            }
+        }
+
+        /* Animazioni */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .back-button {
+                top: 10px;
+                left: 10px;
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-card {
+                padding: 1rem;
+            }
+
+            .fortune-wheel-button {
+                top: 10px;
+                right: 10px;
+                width: 3.5rem;
+                height: 3.5rem;
+                font-size: 1.5rem;
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background pattern -->
+    <div class="background-pattern"></div>
+    
+    <!-- Pulsante indietro -->
+    <button class="back-button" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    
+    <!-- Pulsante ruota della fortuna -->
+    <button class="fortune-wheel-button" onclick="activateFortuneWheel()">
+        <svg width="6rem" height="6rem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Piolo centrale in alto -->
+            <path d="M12 1 L13.5 3.5 L10.5 3.5 Z" fill="#000"/>
+            
+            <!-- Ruota della fortuna con settori colorati -->
+            <circle cx="12" cy="12" r="8" fill="none" stroke="#333" stroke-width="1"/>
+            
+            <!-- Settori colorati della ruota (8 settori) -->
+            <path d="M12 12 L12 4 A8 8 0 0 1 17.66 6.34 Z" fill="#ff6b6b" opacity="0.9"/>
+            <path d="M12 12 L17.66 6.34 A8 8 0 0 1 20 12 Z" fill="#4ecdc4" opacity="0.9"/>
+            <path d="M12 12 L20 12 A8 8 0 0 1 17.66 17.66 Z" fill="#45b7d1" opacity="0.9"/>
+            <path d="M12 12 L17.66 17.66 A8 8 0 0 1 12 20 Z" fill="#f9ca24" opacity="0.9"/>
+            <path d="M12 12 L12 20 A8 8 0 0 1 6.34 17.66 Z" fill="#a55eea" opacity="0.9"/>
+            <path d="M12 12 L6.34 17.66 A8 8 0 0 1 4 12 Z" fill="#26de81" opacity="0.9"/>
+            <path d="M12 12 L4 12 A8 8 0 0 1 6.34 6.34 Z" fill="#fd79a8" opacity="0.9"/>
+            <path d="M12 12 L6.34 6.34 A8 8 0 0 1 12 4 Z" fill="#fdcb6e" opacity="0.9"/>
+            
+            <!-- Raggi sottili principali (8 raggi principali) -->
+            <line x1="12" y1="12" x2="12" y2="4" stroke="#fff" stroke-width="0.8" opacity="0.8"/>
+            <line x1="12" y1="12" x2="17.66" y2="6.34" stroke="#fff" stroke-width="0.8" opacity="0.8"/>
+            <line x1="12" y1="12" x2="20" y2="12" stroke="#fff" stroke-width="0.8" opacity="0.8"/>
+            <line x1="12" y1="12" x2="17.66" y2="17.66" stroke="#fff" stroke-width="0.8" opacity="0.8"/>
+            <line x1="12" y1="12" x2="12" y2="20" stroke="#fff" stroke-width="0.8" opacity="0.8"/>
+            <line x1="12" y1="12" x2="6.34" y2="17.66" stroke="#fff" stroke-width="0.8" opacity="0.8"/>
+            <line x1="12" y1="12" x2="4" y2="12" stroke="#fff" stroke-width="0.8" opacity="0.8"/>
+            <line x1="12" y1="12" x2="6.34" y2="6.34" stroke="#fff" stroke-width="0.8" opacity="0.8"/>
+            
+            <!-- Raggi sottili aggiuntivi (8 raggi intermedi) -->
+            <line x1="12" y1="12" x2="15.31" y2="5.31" stroke="#fff" stroke-width="0.4" opacity="0.6"/>
+            <line x1="12" y1="12" x2="18.69" y2="8.69" stroke="#fff" stroke-width="0.4" opacity="0.6"/>
+            <line x1="12" y1="12" x2="18.69" y2="15.31" stroke="#fff" stroke-width="0.4" opacity="0.6"/>
+            <line x1="12" y1="12" x2="15.31" y2="18.69" stroke="#fff" stroke-width="0.4" opacity="0.6"/>
+            <line x1="12" y1="12" x2="8.69" y2="18.69" stroke="#fff" stroke-width="0.4" opacity="0.6"/>
+            <line x1="12" y1="12" x2="5.31" y2="15.31" stroke="#fff" stroke-width="0.4" opacity="0.6"/>
+            <line x1="12" y1="12" x2="5.31" y2="8.69" stroke="#fff" stroke-width="0.4" opacity="0.6"/>
+            <line x1="12" y1="12" x2="8.69" y2="5.31" stroke="#fff" stroke-width="0.4" opacity="0.6"/>
+            
+            <!-- Anello interno sottile -->
+            <circle cx="12" cy="12" r="6" fill="none" stroke="#fff" stroke-width="0.5" opacity="0.7"/>
+            
+            <!-- Cerchio centrale con bordo -->
+            <circle cx="12" cy="12" r="2.5" fill="#333" stroke="#fff" stroke-width="1"/>
+            <circle cx="12" cy="12" r="1" fill="#fff"/>
+        </svg>
+    </button>
+    
+    <!-- Header -->
+    <header class="header">
+        <h1 class="main-title">🛌 Catalogo Party 🛌</h1>
+        <p class="subtitle">Tutto ciò che ti serve per il pigiama party perfetto!</p>
+    </header>
+    
+    <!-- Container principale -->
+    <div class="container">
+        <!-- Griglia catalogo 8 elementi -->
+        <div class="products-grid">
+            <div class="product-card" id="card-0" onclick="navigateToPage('skincare-tisana.html')">
+                <div class="product-icon">💆‍♀️ 🍵</div>
+                <h3 class="product-title">Skincare e tisana</h3>
+                <p class="product-description">Curtigghio e Schiticchio</p>
+            </div>
+            
+            <div class="product-card" id="card-1" onclick="navigateToPage('carte-contro-perdizione.html')">
+                <div class="product-icon">🎴</div>
+                <h3 class="product-title">Carte Contro la Perdizione</h3>
+                <p class="product-description">Gioco di carte diabolico</p>
+            </div>
+            
+            <div class="product-card" id="card-2" onclick="navigateToPage('karaoke.html')">
+                <div class="product-icon">🎤 🔊</div>
+                <h3 class="product-title">Karaoke</h3>
+                <p class="product-description">Canta le tue canzoni preferite!</p>
+            </div>
+            
+            <div class="product-card" id="card-3" onclick="navigateToPage('avanti-altro.html')">
+                <div class="product-icon">👥</div>
+                <h3 class="product-title">Avanti un altro</h3>
+                <p class="product-description">Questione di intesa (vincente)!</p>
+            </div>
+            
+            <div class="product-card" id="card-4" onclick="navigateToPage('gioco-da-tavolo.html')">
+                <div class="product-icon">♟️</div>
+                <h3 class="product-title">Gioco da tavolo<br>(a scelta)</h3>
+                <p class="product-description">Zombiecide? 🧟🧟‍♀️🧟‍♂️</p>
+            </div>
+            
+            <div class="product-card" id="card-5" onclick="navigateToPage('gioco-del-3.html')">
+                <div class="product-icon">🍺 🍺</div>
+                <h3 class="product-title">Gioco del 3</h3>
+                <p class="product-description">Se il fegato regge!</p>
+            </div>
+            
+            <div class="product-card" id="card-6" onclick="navigateToPage('left-right-dilemma.html')">
+                <div class="product-icon">⬅️ ➡️</div>
+                <h3 class="product-title">Left-Right Dilemma</h3>
+                <p class="product-description">Vediamo quanto ci conosciamo!</p>
+            </div>
+            
+            <div class="product-card" id="card-7" onclick="navigateToPage('nanna.html')">
+                <div class="product-icon">🛌 🌙</div>
+                <h3 class="product-title">Nanna!</h3>
+                <p class="product-description">Vediamo chi sarà scelto da Innocenza! 🐱</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Stato globale per la ruota della fortuna
+        let wheelActive = false;
+        let selectedCard = null;
+        
+        // Inizializzazione
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCompletedStates();
+            setupCardClickHandlers();
+            console.log('🛌 Catalogo Pigiama Party caricato!');
+        });
+        
+        // Carica gli stati completati dai cookie
+        function loadCompletedStates() {
+            const completedCards = getCookie('completedCards');
+            if (completedCards) {
+                const cardIds = completedCards.split(',');
+                cardIds.forEach(cardId => {
+                    const card = document.getElementById(cardId);
+                    if (card) {
+                        card.classList.add('completed');
+                    }
+                });
+            }
+        }
+        
+        // Salva lo stato completato nei cookie
+        function saveCompletedState(cardId) {
+            const completedCards = getCookie('completedCards') || '';
+            const cardIds = completedCards ? completedCards.split(',') : [];
+
+            if (!cardIds.includes(cardId)) {
+                cardIds.push(cardId);
+                setCookie('completedCards', cardIds.join(','), 365); // Scade tra 1 anno
+            }
+        }
+
+        // Rimuovi lo stato completato dai cookie
+        function removeCompletedState(cardId) {
+            const completedCards = getCookie('completedCards') || '';
+            const cardIds = completedCards ? completedCards.split(',') : [];
+
+            const index = cardIds.indexOf(cardId);
+            if (index > -1) {
+                cardIds.splice(index, 1);
+                setCookie('completedCards', cardIds.join(','), 365); // Scade tra 1 anno
+            }
+        }
+        
+        // Gestione click sulle caselle
+        function setupCardClickHandlers() {
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                let clickCount = 0;
+                let clickTimer;
+
+                card.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    clickCount++;
+
+                    // Reset del timer
+                    clearTimeout(clickTimer);
+                    clickTimer = setTimeout(() => {
+                        clickCount = 0;
+                    }, 500); // Reset dopo 500ms
+
+                    // Triplo click per reset
+                    if (clickCount === 3) {
+                        const cardId = this.id;
+                        if (this.classList.contains('completed')) {
+                            // Rimuovi stato completato
+                            this.classList.remove('completed');
+                            removeCompletedState(cardId);
+                            console.log(`🔄 Stato resettato per: ${cardId}`);
+                        }
+                        clickCount = 0;
+                        return;
+                    }
+
+                    // Click normale per navigazione
+                    if (clickCount === 1) {
+                        const cardId = this.id;
+                        const cardTitle = this.querySelector('.product-title').textContent;
+
+                        // Salva lo stato come completato
+                        this.classList.add('completed');
+                        saveCompletedState(cardId);
+
+                        // Naviga alla pagina
+                        const pageName = this.onclick.toString().match(/'([^']+)'/)[1];
+                        setTimeout(() => {
+                            navigateToPage(pageName);
+                        }, 300);
+                    }
+                });
+            });
+        }
+        
+        // Attiva la ruota della fortuna
+        function activateFortuneWheel() {
+            if (wheelActive) {
+                // Se già attiva, fermala
+                stopFortuneWheel();
+                return;
+            }
+
+            wheelActive = true;
+            const wheelButton = document.querySelector('.fortune-wheel-button');
+            wheelButton.classList.add('selected');
+
+            // Ottieni caselle disponibili per lampeggiamento (tutte tranne quelle completate)
+            const flashingCards = [];
+            for (let i = 0; i <= 7; i++) {
+                const card = document.getElementById(`card-${i}`);
+                if (card && !card.classList.contains('completed')) {
+                    flashingCards.push(card);
+                }
+            }
+
+            // Ottieni caselle disponibili per selezione (0-6, escludendo la nanna card-7)
+            const selectableCards = [];
+            for (let i = 0; i <= 6; i++) {
+                const card = document.getElementById(`card-${i}`);
+                if (card && !card.classList.contains('completed')) {
+                    selectableCards.push(card);
+                }
+            }
+
+            if (selectableCards.length === 0) {
+                alert('Tutte le attività sono state completate! 🎉');
+                stopFortuneWheel();
+                return;
+            }
+
+            // Avvia il processo di selezione intermittente
+            startSelectionProcess(flashingCards, selectableCards);
+        }
+        
+        // Avvia il processo di selezione intermittente
+        function startSelectionProcess(flashingCards, selectableCards) {
+            let currentIndex = 0;
+            const maxCycles = 8; // Numero di cicli di lampeggiamento
+            let cyclesCompleted = 0;
+            
+            const selectionInterval = setInterval(() => {
+                // Rimuovi la classe flashing da tutte le caselle
+                flashingCards.forEach(card => {
+                    card.classList.remove('flashing');
+                });
+                
+                // Aggiungi flashing alla casella corrente
+                flashingCards[currentIndex].classList.add('flashing');
+                
+                // Incrementa l'indice
+                currentIndex = (currentIndex + 1) % flashingCards.length;
+                cyclesCompleted++;
+                
+                // Se abbiamo completato abbastanza cicli, seleziona la casella finale
+                if (cyclesCompleted >= maxCycles) {
+                    clearInterval(selectionInterval);
+                    
+                    // Seleziona casualmente una casella finale
+                    const finalCard = selectableCards[Math.floor(Math.random() * selectableCards.length)];
+                    
+                    // Rimuovi flashing da tutte
+                    selectableCards.forEach(card => {
+                        card.classList.remove('flashing');
+                    });
+                    
+                    // Aggiungi selezione finale alla casella scelta
+                    finalCard.classList.remove('flashing');
+                    finalCard.classList.add('selected');
+                    selectedCard = finalCard;
+                    
+                    // Ferma la ruota ma mantieni la selezione
+                    setTimeout(() => {
+                        stopFortuneWheel();
+                    }, 1000);
+                }
+            }, 150); // Lampeggiamento ogni 150ms
+        }
+        
+        // Ferma la ruota della fortuna
+        function stopFortuneWheel() {
+            wheelActive = false;
+            const wheelButton = document.querySelector('.fortune-wheel-button');
+            wheelButton.classList.remove('selected');
+        }
+        
+        // Torna alla pagina precedente
+        function goBack() {
+            window.history.back();
+        }
+        
+        // Navigazione alle pagine specifiche
+        function navigateToPage(pageName) {
+            window.location.href = pageName;
+        }
+        
+        // Funzioni per gestire i cookie
+        function setCookie(name, value, days) {
+            const expires = new Date();
+            expires.setTime(expires.getTime() + (days * 24 * 60 * 60 * 1000));
+            document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/`;
+        }
+        
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for(let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+        
+        // Rimuovi la selezione quando si clicca su una casella selezionata
+        document.addEventListener('DOMContentLoaded', function() {
+            // Effetto parallax per le card
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const cards = document.querySelectorAll('.product-card');
+                
+                cards.forEach((card, index) => {
+                    const speed = 0.5 + (index % 3) * 0.1;
+                    card.style.transform = `translateY(${scrolled * speed}px)`;
+                });
+            });
+            
+            // Effetto click sulle card
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Rimuovi la classe selected da tutte le caselle
+                    document.querySelectorAll('.product-card.selected').forEach(selected => {
+                        selected.classList.remove('selected');
+                    });
+                    
+                    this.style.animation = 'none';
+                    setTimeout(() => {
+                        this.style.animation = 'cardFloat 6s ease-in-out infinite';
+                    }, 100);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
