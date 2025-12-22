@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Left-Right-DILEMMA - Il gioco dei dilemmi</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome per icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬅️</text></svg>">
+    
+    <style>
+        /* Reset e base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', cursive;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Background con pattern */
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 3px, transparent 3px),
+                radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 3px, transparent 3px);
+            background-size: 60px 60px;
+            animation: patternMove 25s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes patternMove {
+            0% { background-position: 0 0, 30px 30px; }
+            100% { background-position: 60px 60px, 90px 90px; }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header.hidden {
+            display: none;
+        }
+
+        .main-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #fff, #f0f0f0, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3)); }
+            100% { filter: drop-shadow(2px 2px 20px rgba(255, 255, 255, 0.8)); }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Container principale */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            margin: 0 auto;
+            padding: 1rem;
+            justify-content: center;
+        }
+
+        /* Sezione Setup Giocatori */
+        .setup-section {
+            display: block;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .setup-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .setup-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .player-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .player-card.removed {
+            display: none;
+        }
+
+        .player-card input {
+            width: 100%;
+            padding: 1rem;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Fredoka', cursive;
+            margin-bottom: 1rem;
+        }
+
+        .player-card input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .player-card input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .color-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-option.selected {
+            border-color: white;
+            transform: scale(1.1);
+        }
+
+        .remove-player {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 107, 107, 0.8);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-player:hover {
+            background: rgba(255, 107, 107, 1);
+            transform: scale(1.1);
+        }
+
+        .setup-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .setup-button {
+            background: linear-gradient(45deg, #a55eea, #fd79a8);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            font-weight: 600;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Fredoka', cursive;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .setup-button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .setup-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .start-button {
+            background: linear-gradient(45deg, #26de81, #2ecc71);
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Sezione Gioco */
+        .game-section {
+            display: none;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .players-list {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .player-badge {
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .scores-button {
+            background: linear-gradient(45deg, #f39c12, #e74c3c);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            font-weight: 600;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Fredoka', cursive;
+        }
+
+        .scores-button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Area Piramide - Ottimizzata per rapporto 16:9 */
+        .pyramid-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .pyramid-level {
+            display: flex;
+            justify-content: center;
+            gap: 0.3rem;
+            width: 100%;
+        }
+
+        .pyramid-level.level-1 { 
+            max-width: 32vw;
+        }
+        .pyramid-level.level-2 { 
+            max-width: 64vw;
+        }
+        .pyramid-level.level-3 { 
+            max-width: 96vw;
+        }
+
+        /* Carte - Dimensioni fisse e tutte visibili */
+        .game-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            width: 100%;
+            height: 25vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .pyramid-level.level-1 .game-card {
+            width: 30vw;
+        }
+
+        .pyramid-level.level-2 .game-card {
+            width: 30vw;
+        }
+
+        .pyramid-level.level-3 .game-card {
+            width: 30vw;
+        }
+
+        .game-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .game-card.selected {
+            background: rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .card-question {
+            font-size: 1.7vw;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.3;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+            margin-bottom: 1rem;
+            padding: 0 0.4rem;
+            color: #ffffff;
+        }
+
+        .card-answers {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 5rem;
+        }
+
+        .card-answer {
+            font-size: 1.2vw;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+            text-align: center;
+            word-wrap: break-word;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+
+        /* Base numeri integrati sotto le carte */
+        .base-numbers {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12vw;
+            width: 100%;
+            margin-top: 1rem;   
+        }
+        .base-numbers {
+            display: flex;
+            gap: 10.4rem;
+            width: 100%;
+            margin-top: 1rem;
+            flex-direction: row;
+            justify-content: center;
+        }
+
+        .base-number {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 700;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+            min-width: 50px;
+            text-align: center;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Modale Punteggi */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 3rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .scores-list {
+            margin-bottom: 2rem;
+        }
+
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .score-player {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .score-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .score-button {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Fredoka', cursive;
+        }
+
+        .score-minus {
+            background: linear-gradient(45deg, #ff6b6b, #e74c3c);
+            color: white;
+        }
+
+        .score-plus {
+            background: linear-gradient(45deg, #26de81, #2ecc71);
+            color: white;
+        }
+
+        .score-button:hover {
+            transform: scale(1.1);
+        }
+
+        .score-button:active {
+            transform: scale(0.95);
+        }
+
+        .score-value {
+            font-size: clamp(1.3rem, 3.5vw, 2rem);
+            font-weight: 700;
+            min-width: 60px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .modal-button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Fredoka', cursive;
+        }
+
+        .back-to-game {
+            background: linear-gradient(45deg, #a55eea, #fd79a8);
+            color: white;
+        }
+
+        .back-to-game:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        /* Pulsante Indietro */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 1rem;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* Animazioni */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .pyramid-level {
+                gap: 1rem;
+            }
+
+            .game-card {
+                min-height: 150px;
+                padding: 1.5rem;
+            }
+
+            .players-list {
+                justify-content: center;
+            }
+
+            .game-header {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .modal-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .pyramid-level {
+                gap: 0.5rem;
+            }
+
+            .game-card {
+                min-height: 130px;
+                padding: 1rem;
+            }
+
+            .card-answers {
+                gap: 0.5rem;
+            }
+
+            .score-item {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background pattern -->
+    <div class="background-pattern"></div>
+    
+    <!-- Pulsante indietro -->
+    <button class="back-button" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    
+    <!-- Header -->
+    <header class="header">
+        <h1 class="main-title">⬅️ ➡️ Left-Right-DILEMMA ➡️ ⬅️</h1>
+        <p class="subtitle">Il gioco dei dilemmi che mette alla prova!</p>
+    </header>
+    
+    <!-- Container principale -->
+    <div class="container">
+        <!-- Sezione Setup Giocatori -->
+        <div class="setup-section" id="setupSection">
+            <div class="setup-form">
+                <h2 class="setup-title">🎮 Setup Giocatori</h2>
+                <p style="text-align: center; font-size: clamp(1rem, 2.5vw, 1.4rem); margin-bottom: 2rem; opacity: 0.9;">
+                    Aggiungi tra 3 e 10 giocatori con i loro colori
+                </p>
+                
+                <div class="players-grid" id="playersGrid">
+                    <!-- Le card dei giocatori verranno aggiunte qui dinamicamente -->
+                </div>
+                
+                <div class="setup-controls">
+                    <button class="setup-button" onclick="addPlayer()">
+                        <i class="fas fa-plus"></i> Aggiungi Giocatore
+                    </button>
+                    <button class="setup-button start-button" onclick="startGame()">
+                        <i class="fas fa-play"></i> Inizia il Gioco!
+                    </button>
+                </div>
+                
+                <div class="error-message" id="errorMessage"></div>
+            </div>
+        </div>
+
+        <!-- Sezione Gioco -->
+        <div class="game-section" id="gameSection">
+            <div class="game-header">
+                <div class="players-list" id="playersList">
+                    <!-- I giocatori verranno aggiunti qui dinamicamente -->
+                </div>
+                <button class="scores-button" onclick="openScoresModal()">
+                    <i class="fas fa-trophy"></i> Gestisci Punteggi
+                </button>
+                <button class="scores-button" onclick="nextRound()" id="nextRoundButton" style="background: linear-gradient(45deg, #4ECDC4, #26de81); margin-left: 1rem; display: none;">
+                    <i class="fas fa-forward"></i> Prossimo Round
+                </button>
+                <button class="scores-button" onclick="resetGame()" style="background: linear-gradient(45deg, #e74c3c, #c0392b); margin-left: 1rem;">
+                    <i class="fas fa-redo"></i> Reset Gioco
+                </button>
+            </div>
+
+            <!-- Container Piramide -->
+            <div class="pyramid-container" id="pyramidContainer">
+                <!-- La piramide verrà generata dinamicamente -->
+            </div>
+
+            <!-- Numeri di base -->
+            <div class="base-numbers" id="baseNumbers">
+                <!-- I numeri verranno aggiunti dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Punteggi -->
+    <div class="modal-overlay" id="scoresModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🏆 Gestione Punteggi</h2>
+            </div>
+            <div class="scores-list" id="scoresList">
+                <!-- I punteggi verranno aggiunti dinamicamente -->
+            </div>
+            <div class="modal-actions">
+                <button class="modal-button back-to-game" onclick="closeScoresModal()">
+                    <i class="fas fa-arrow-left"></i> Torna al Gioco
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- File JavaScript esterno per le carte (separazione dati/presentazione) -->
+    <script src="gameCards.js"></script>
+    
+    <script>
+        // Stato globale del gioco
+        let gameState = {
+            players: [],
+            cards: [],
+            currentRound: 1,
+            pyramidCards: [],
+            scores: {}
+        };
+
+        // Colori per i giocatori (accessibili per daltonici)
+        const availableColors = [
+            '#FF6B6B', // Rosso
+            '#4ECDC4', // Turchese
+            '#26DE81', // Verde
+            '#F39C12', // Arancione
+            '#A55EEA', // Viola
+            '#F9CA24', // Giallo
+            '#FD79A8', // Rosa
+            '#45B7D1', // Ciano
+            '#8E44AD', // Viola scuro
+            '#E67E22'  // Arancione scuro
+        ];
+
+        // Colori attualmente utilizzati
+        let usedColors = [];
+
+        // Inizializzazione
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCards();
+            loadGameState();
+            console.log('🎮 Left-Right-DILEMMA inizializzato!');
+            console.log('🔍 Stato iniziale:', gameState);
+        });
+
+        // Inizializza setup giocatori con 3 giocatori preimpostati
+        function initializePlayerSetup() {
+            // Svuota l'interfaccia se ci sono elementi precedenti
+            const playersContainer = document.querySelector('.players-grid');
+            if (playersContainer) {
+                playersContainer.innerHTML = '';
+                
+                // Crea automaticamente 3 giocatori
+                for (let i = 0; i < 3; i++) {
+                    const playerCard = document.createElement('div');
+                    playerCard.className = 'player-card';
+                    playerCard.innerHTML = `
+                        <button class="remove-player" onclick="removePlayer(this)" style="display: none;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <input 
+                            type="text" 
+                            placeholder="Nome giocatore ${i + 1}"
+                            onchange="updatePlayerName(this)"
+                            maxlength="20"
+                        >
+                        <div class="color-selector" id="colorSelector-${i}">
+                            ${generateColorOptions(i)}
+                        </div>
+                    `;
+                    playersContainer.appendChild(playerCard);
+                }
+                
+                updateSetupButtons();
+            }
+        }
+
+        // Carica le carte dal file esterno gameCards.js
+        function loadCards() {
+            try {
+                // Verifica che l'array gameCards sia definito
+                if (typeof gameCards === 'undefined') {
+                    throw new Error('Array gameCards non definito');
+                }
+                
+                // Controlla se ci sono dati salvati nel localStorage
+                const saved = localStorage.getItem('leftRightDilemmaState');
+                if (saved) {
+                    const state = JSON.parse(saved);
+                    if (state.players && state.players.length > 0) {
+                        // Ripristina tutto lo stato dal localStorage
+                        gameState.cards = state.remainingCards || [];
+                        gameState.players = state.players || [];
+                        gameState.playerColors = state.playerColors || [];
+                        gameState.scores = state.scores || {};
+                        gameState.currentRound = state.currentRound || 1;
+                        gameState.pyramidCards = state.pyramidCards || [];
+                        
+                        console.log(`📋 Stato ripristinato:`, {
+                            cards: gameState.cards.length,
+                            players: gameState.players.length,
+                            pyramidCards: gameState.pyramidCards.length
+                        });
+                        
+                        // Mostra la sezione di gioco e genera la piramide
+                        showGameSection();
+                        return;
+                    }
+                }
+                
+                // Se non ci sono dati salvati, carica le carte originali
+                gameState.cards = [...gameCards];
+                console.log(`📋 Caricate ${gameState.cards.length} carte dal file gameCards.js`);
+                console.log('🔍 Prime 3 carte:', gameState.cards.slice(0, 3));
+                
+                console.log('🆕 Inizializzo setup con 3 giocatori...');
+                initializePlayerSetup();
+                
+            } catch (error) {
+                console.error('Errore caricamento carte:', error);
+                gameState.cards = [];
+            }
+        }
+
+        // Carica lo stato del gioco dal localStorage (ora gestito in loadCards)
+        function loadGameState() {
+            // La logica di ripristino è stata spostata in loadCards()
+            console.log('🔄 loadGameState chiamata - logica gestita in loadCards()');
+        }
+
+        // Salva lo stato del gioco
+        function saveGameState() {
+            localStorage.setItem('leftRightDilemmaState', JSON.stringify({
+                players: gameState.players,
+                scores: gameState.scores,
+                currentRound: gameState.currentRound,
+                remainingCards: gameState.cards,
+                pyramidCards: gameState.pyramidCards
+            }));
+        }
+
+        // Aggiungi un nuovo giocatore
+        function addPlayer() {
+            const playersGrid = document.getElementById('playersGrid');
+            const playerCount = playersGrid.children.length;
+            
+            if (playerCount >= 10) {
+                alert('Massimo 10 giocatori consentiti!');
+                return;
+            }
+            
+            const playerCard = document.createElement('div');
+            playerCard.className = 'player-card';
+            playerCard.innerHTML = `
+                <button class="remove-player" onclick="removePlayer(this)" style="display: ${playerCount >= 3 ? 'flex' : 'none'}">
+                    <i class="fas fa-times"></i>
+                </button>
+                <input 
+                    type="text" 
+                    placeholder="Nome giocatore ${playerCount + 1}"
+                    onchange="updatePlayerName(this)"
+                    maxlength="20"
+                >
+                <div class="color-selector" id="colorSelector-${playerCount}">
+                    ${generateColorOptions(playerCount)}
+                </div>
+            `;
+            
+            playersGrid.appendChild(playerCard);
+            updateSetupButtons();
+        }
+
+        // Rimuovi un giocatore
+        function removePlayer(button) {
+            const playerCard = button.closest('.player-card');
+            const playersGrid = document.getElementById('playersGrid');
+            const playerCount = playersGrid.children.length;
+            
+            if (playerCount <= 3) {
+                alert('Devi avere almeno 3 giocatori!');
+                return;
+            }
+            
+            playerCard.classList.add('removed');
+            setTimeout(() => {
+                if (playerCard.parentNode) {
+                    playerCard.parentNode.removeChild(playerCard);
+                }
+                updateSetupButtons();
+            }, 300);
+        }
+
+        // Genera opzioni colori per un giocatore
+        function generateColorOptions(playerIndex) {
+            return availableColors.map((color, index) => {
+                const isSelected = index === playerIndex % availableColors.length;
+                return `
+                    <div 
+                        class="color-option ${isSelected ? 'selected' : ''}"
+                        style="background-color: ${color}"
+                        onclick="selectPlayerColor(this, '${color}', ${playerIndex})"
+                    ></div>
+                `;
+            }).join('');
+        }
+
+        // Seleziona colore per un giocatore
+        function selectPlayerColor(element, color, playerIndex) {
+            // Rimuovi selezione precedente
+            const selector = document.getElementById(`colorSelector-${playerIndex}`);
+            selector.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Seleziona nuovo colore
+            element.classList.add('selected');
+            
+            // Salva il colore per questo giocatore
+            element.dataset.playerColor = color;
+        }
+
+        // Aggiorna nome giocatore
+        function updatePlayerName(input) {
+            // Validazione semplice e pulizia
+            let name = input.value.trim();
+            if (name.length > 20) {
+                name = name.substring(0, 20);
+                input.value = name;
+            }
+            
+            // Rimuovi caratteri non desiderati se necessario
+            if (name !== input.value.trim()) {
+                input.value = name;
+            }
+        }
+
+        // Aggiorna stato dei pulsanti setup
+        function updateSetupButtons() {
+            const playersGrid = document.getElementById('playersGrid');
+            const playerCount = playersGrid.children.length;
+            const addButton = document.querySelector('.setup-button');
+            
+            // Disabilita aggiunta se raggiunto il massimo
+            if (playerCount >= 10) {
+                addButton.disabled = true;
+                addButton.style.opacity = '0.5';
+            } else {
+                addButton.disabled = false;
+                addButton.style.opacity = '1';
+            }
+            
+            // Aggiorna visibilità pulsanti rimuovi
+            playersGrid.querySelectorAll('.remove-player').forEach((button, index) => {
+                button.style.display = playerCount > 3 ? 'flex' : 'none';
+            });
+        }
+
+        // Inizia il gioco
+        function startGame() {
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.textContent = '';
+            
+            // Raccogli dati giocatori
+            const playersGrid = document.getElementById('playersGrid');
+            const playerCards = playersGrid.querySelectorAll('.player-card:not(.removed)');
+            const players = [];
+            const playerColorsData = [];
+            
+            playerCards.forEach((card, index) => {
+                const nameInput = card.querySelector('input');
+                const colorSelector = card.querySelector('.color-option.selected');
+                
+                let name = nameInput.value.trim();
+                // Se il nome è vuoto, usa il nome predefinito
+                if (!name) {
+                    name = `Giocatore ${index + 1}`;
+                }
+                
+                const color = colorSelector ? colorSelector.dataset.playerColor : availableColors[players.length % availableColors.length];
+                players.push(name);
+                playerColorsData.push(color);
+            });
+            
+            // Validazione
+            if (players.length < 3) {
+                errorMessage.textContent = '❌ Devi avere almeno 3 giocatori con nome!';
+                return;
+            }
+            
+            if (players.length > 10) {
+                errorMessage.textContent = '❌ Massimo 10 giocatori consentiti!';
+                return;
+            }
+            
+            // Inizializza stato gioco
+            gameState.players = players;
+            gameState.playerColors = playerColorsData; // Salva i colori scelti
+            gameState.currentRound = 1;
+            gameState.scores = {};
+            
+            // Inizializza punteggi a 0
+            players.forEach(player => {
+                gameState.scores[player] = 0;
+            });
+            
+            // Salva e mostra gioco
+            saveGameState();
+            showGameSection();
+        }
+
+        // Mostra sezione gioco
+        function showGameSection() {
+            document.getElementById('setupSection').style.display = 'none';
+            document.getElementById('gameSection').style.display = 'block';
+            document.querySelector('.header').classList.add('hidden');
+            displayPlayers();
+            generatePyramid(); // Rigenera la piramide con le carte salvate
+        }
+
+        // Mostra lista giocatori
+        function displayPlayers() {
+            const playersList = document.getElementById('playersList');
+            playersList.innerHTML = '';
+            
+            gameState.players.forEach((player, index) => {
+                const badge = document.createElement('div');
+                badge.className = 'player-badge';
+                const color = gameState.playerColors && gameState.playerColors[index] 
+                    ? gameState.playerColors[index] 
+                    : availableColors[index % availableColors.length];
+                badge.style.backgroundColor = color;
+                badge.textContent = player;
+                playersList.appendChild(badge);
+            });
+        }
+
+        // Genera piramide di carte
+        function generatePyramid() {
+            console.log('🎯 Inizio generazione piramide...');
+            console.log('📊 Carte disponibili:', gameState.cards.length);
+            
+            // Se abbiamo già una piramide salvata, ripristinala
+            if (gameState.pyramidCards && gameState.pyramidCards.length > 0) {
+                console.log('🎨 Ripristino piramide esistente...');
+                displayPyramid();
+                displayBaseNumbers();
+                
+                // Mostra il pulsante "Prossimo Round"
+                document.getElementById('nextRoundButton').style.display = 'inline-block';
+                return;
+            }
+            
+            if (gameState.cards.length < 6) {
+                console.warn('⚠️ Non ci sono abbastanza carte disponibili!');
+                alert('Non ci sono abbastanza carte per un altro round!');
+                return;
+            }
+            
+            try {
+                // Seleziona 6 carte casuali
+                const shuffledCards = [...gameState.cards].sort(() => Math.random() - 0.5);
+                gameState.pyramidCards = shuffledCards.slice(0, 6);
+                
+                console.log('✅ Carte selezionate:', gameState.pyramidCards.length);
+                
+                // Rimuovi le carte usate dal mazzo
+                gameState.cards = gameState.cards.filter(card => 
+                    !gameState.pyramidCards.includes(card)
+                );
+                
+                console.log('🎨 Chiamo displayPyramid...');
+                displayPyramid();
+                displayBaseNumbers();
+                
+                // Salva lo stato aggiornato
+                saveGameState();
+                
+                // Mostra il pulsante "Prossimo Round" dopo un secondo
+                setTimeout(() => {
+                    document.getElementById('nextRoundButton').style.display = 'inline-block';
+                    console.log('🔄 Pulsante Prossimo Round mostrato');
+                }, 1000);
+                
+            } catch (error) {
+                console.error('❌ Errore durante generazione piramide:', error);
+            }
+        }
+
+        // Mostra piramide
+        function displayPyramid() {
+            const container = document.getElementById('pyramidContainer');
+            container.innerHTML = '';
+            
+            // Livello 1 (1 carta)
+            const level1 = document.createElement('div');
+            level1.className = 'pyramid-level level-1';
+            level1.appendChild(createCard(gameState.pyramidCards[0], 0));
+            container.appendChild(level1);
+            
+            // Livello 2 (2 carte)
+            const level2 = document.createElement('div');
+            level2.className = 'pyramid-level level-2';
+            level2.appendChild(createCard(gameState.pyramidCards[1], 1));
+            level2.appendChild(createCard(gameState.pyramidCards[2], 2));
+            container.appendChild(level2);
+            
+            // Livello 3 (3 carte)
+            const level3 = document.createElement('div');
+            level3.className = 'pyramid-level level-3';
+            level3.appendChild(createCard(gameState.pyramidCards[3], 3));
+            level3.appendChild(createCard(gameState.pyramidCards[4], 4));
+            level3.appendChild(createCard(gameState.pyramidCards[5], 5));
+            container.appendChild(level3);
+        }
+
+        // Crea una carta
+        function createCard(card, index) {
+            const cardDiv = document.createElement('div');
+            cardDiv.className = 'game-card';
+            cardDiv.innerHTML = `
+                <div class="card-question">
+                    <div class="question-text">${card.question}</div>
+                </div>
+                <div class="card-answers">
+                    <div class="card-answer">${card.left}</div>
+                    <div class="card-answer">${card.right}</div>
+                </div>
+            `;
+            return cardDiv;
+        }
+
+        // Mostra numeri di base (da 1 a 6)
+        function displayBaseNumbers() {
+            const container = document.getElementById('baseNumbers');
+            container.innerHTML = '';
+            
+            // Mostra i numeri da 1 a 6 in ordine
+            for (let i = 1; i <= 6; i++) {
+                const numberDiv = document.createElement('div');
+                numberDiv.className = 'base-number';
+                numberDiv.textContent = i;
+                container.appendChild(numberDiv);
+            }
+        }
+
+        // Apri modale punteggi
+        function openScoresModal() {
+            document.getElementById('scoresModal').style.display = 'flex';
+            displayScores();
+        }
+
+        // Chiudi modale punteggi
+        function closeScoresModal() {
+            document.getElementById('scoresModal').style.display = 'none';
+        }
+
+        // Mostra punteggi
+        function displayScores() {
+            const scoresList = document.getElementById('scoresList');
+            scoresList.innerHTML = '';
+            
+            gameState.players.forEach((player, index) => {
+                const scoreItem = document.createElement('div');
+                scoreItem.className = 'score-item';
+                const color = gameState.playerColors && gameState.playerColors[index] 
+                    ? gameState.playerColors[index] 
+                    : availableColors[index % availableColors.length];
+                scoreItem.innerHTML = `
+                    <div class="score-player" style="color: ${color}">${player}</div>
+                    <div class="score-controls">
+                        <button class="score-button score-minus" onclick="updateScore('${player}', -1)">-</button>
+                        <div class="score-value" id="score-${player}">${gameState.scores[player]}</div>
+                        <button class="score-button score-plus" onclick="updateScore('${player}', 1)">+</button>
+                    </div>
+                `;
+                scoresList.appendChild(scoreItem);
+            });
+        }
+
+        // Aggiorna punteggio
+        function updateScore(player, change) {
+            gameState.scores[player] += change;
+            document.getElementById(`score-${player}`).textContent = gameState.scores[player];
+            saveGameState();
+        }
+
+        // Torna indietro
+        function goBack() {
+            if (confirm('Sei sicuro di voler tornare al catalogo? Il progresso verrà salvato.')) {
+                window.history.back();
+            }
+        }
+
+        // Prossimo round
+        function nextRound() {
+            // Mostra prima la pagina di assegnazione punteggi
+            openScoresModal();
+            
+            // Aggiungi pulsante "Conferma e Vai al Prossimo Round"
+            const modalActions = document.querySelector('#scoresModal .modal-actions');
+            modalActions.innerHTML = `
+                <button class="modal-button" onclick="confirmAndNextRound()" style="background: linear-gradient(45deg, #26de81, #2ecc71); color: white; margin-right: 1rem;">
+                    <i class="fas fa-check"></i> Conferma e Vai al Prossimo Round
+                </button>
+                <button class="modal-button back-to-game" onclick="closeScoresModal()">
+                    <i class="fas fa-arrow-left"></i> Torna al Gioco
+                </button>
+            `;
+        }
+
+        // Conferma punteggi e vai al prossimo round
+        function confirmAndNextRound() {
+            closeScoresModal();
+            
+            if (gameState.cards.length < 6) {
+                alert('Non ci sono abbastanza carte per un altro round!');
+                return;
+            }
+            
+            gameState.currentRound++;
+            generatePyramid();
+            saveGameState();
+            
+            // Nascondi il pulsante dopo aver generato una nuova piramide
+            setTimeout(() => {
+                document.getElementById('nextRoundButton').style.display = 'none';
+            }, 100);
+        }
+
+        // Reset completo del gioco
+        function resetGame() {
+            if (confirm('Sei sicuro di voler resettare completamente il gioco? Tutti i dati verranno persi.')) {
+                // Pulisci localStorage
+                localStorage.removeItem('leftRightDilemmaState');
+                
+                // Reset stato globale
+                gameState = {
+                    players: [],
+                    cards: [],
+                    currentRound: 1,
+                    pyramidCards: [],
+                    scores: {}
+                };
+                
+                // Pulisci interfaccia
+                document.getElementById('setupSection').style.display = 'block';
+                document.getElementById('gameSection').style.display = 'none';
+                
+                // Pulisci container
+                document.getElementById('playersList').innerHTML = '';
+                document.getElementById('pyramidContainer').innerHTML = '';
+                document.getElementById('baseNumbers').innerHTML = '';
+                
+                // Mostra header
+                document.querySelector('.header').classList.remove('hidden');
+                
+                // Re-inizializza
+                initializePlayerSetup();
+                loadCards();
+                
+                console.log('🔄 Gioco resettato completamente!');
+            }
+        }
+
+        // Debug function - CHIAMARE DA CONSOLE: debugGame()
+        window.debugGame = function() {
+            console.log('🎮 Stato Gioco:', {
+                players: gameState.players,
+                currentRound: gameState.currentRound,
+                remainingCards: gameState.cards.length,
+                scores: gameState.scores,
+                pyramidCards: gameState.pyramidCards.length
+            });
+        };
+
+        // Debug rapido per forzare la generazione della piramide
+        window.forcePyramid = function() {
+            console.log('🚀 Forzando generazione piramide...');
+            generatePyramid();
+        };
+
+        // Debug rapido per vedere le carte
+        window.showCards = function() {
+            console.log('📋 Tutte le carte disponibili:', gameState.cards.length);
+            console.log('🎯 Prime 5 carte:', gameState.cards.slice(0, 5));
+        };
+
+        // Console art
+        console.log(`
+        🎮 LEFT-RIGHT-DILEMMA 🎮
+        ═══════════════════════
+        
+        ⬅️ Il gioco dei dilemmi ➡️
+        🎯 Scegli con saggezza!
+        🏆 Accumula punti!
+        
+        Codice con ❤️ per il divertimento
+        `);
+    </script>
+</body>
+</html>
