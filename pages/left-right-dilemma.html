@@ -760,7 +760,7 @@
     </div>
 
     <!-- File JavaScript esterno per le carte (separazione dati/presentazione) -->
-    <script src="gameCards.js"></script>
+    <script src="../script/lf_gameCards.js"></script>
     
     <script>
         // Stato globale del gioco
@@ -829,7 +829,7 @@
             }
         }
 
-        // Carica le carte dal file esterno gameCards.js
+        // Carica le carte dal file esterno lf_gameCards.js
         function loadCards() {
             try {
                 // Verifica che l'array gameCards sia definito
@@ -864,7 +864,7 @@
                 
                 // Se non ci sono dati salvati, carica le carte originali
                 gameState.cards = [...gameCards];
-                console.log(`📋 Caricate ${gameState.cards.length} carte dal file gameCards.js`);
+                console.log(`📋 Caricate ${gameState.cards.length} carte dal file lf_gameCards.js`);
                 console.log('🔍 Prime 3 carte:', gameState.cards.slice(0, 3));
                 
                 console.log('🆕 Inizializzo setup con 3 giocatori...');

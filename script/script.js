@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
         partyAudio.loop = true;
         
         // Lista di possibili file audio da cercare
-        const audioFiles = ['sleepover_intro.mp3'];
+        const audioFiles = ['music/sleepover_intro.mp3'];
         let audioIndex = 0;
         
         // Gestione eventi audio
@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Aggiungi evento click per navigare al catalogo
         catalogButton.addEventListener('click', () => {
-            window.location.href = 'catalog.html';
+            window.location.href = 'pages/catalog.html';
         });
         
         // Aggiungi al contenuto principale

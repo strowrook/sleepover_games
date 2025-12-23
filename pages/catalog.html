@@ -385,17 +385,19 @@
 
         /* Lampeggiamento per selezione */
         .product-card.flashing {
-            animation: flashEffect 0.5s ease-in-out;
+            animation: flashEffect 0.25s ease-in-out;
         }
 
         @keyframes flashEffect {
             0%, 100% { 
                 background: rgba(255, 255, 255, 0.1);
                 transform: scale(1);
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
             }
             50% { 
                 background: rgba(255, 255, 0, 0.6);
                 transform: scale(1.05);
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
             }
         }
 
@@ -559,9 +561,9 @@
                 <p class="product-description">Canta le tue canzoni preferite!</p>
             </div>
             
-            <div class="product-card" id="card-3" data-page="avanti-altro.html">
+            <div class="product-card" id="card-3" data-page="intesa.html">
                 <div class="product-icon">👥</div>
-                <h3 class="product-title">Avanti un altro</h3>
+                <h3 class="product-title">Intesa vincente</h3>
                 <p class="product-description">Questione di intesa (vincente)!</p>
             </div>
             
@@ -794,7 +796,7 @@
 
                 // Avvia il processo di selezione intermittente
                 startSelectionProcess(flashingCards, selectableCards);
-            }, 150);
+            }, 250);
         }
         
         // Avvia il processo di selezione intermittente
@@ -843,9 +845,9 @@
                     // Ferma la ruota ma mantieni la selezione
                     setTimeout(() => {
                         stopFortuneWheel();
-                    }, 1000);
+                    }, 200);
                 }
-            }, 150); // Lampeggiamento ogni 150ms
+            }, 250); // Lampeggiamento ogni 150ms
         }
         
         // Ferma la ruota della fortuna
