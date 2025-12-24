@@ -5,9 +5,9 @@ const gameCards = [
     "right": "Paesino tranquillo"
   },
   {
-    "question": "Qual è la cosa più imbarazzante che hai fatto durante un appuntamento?",
-    "left": "Racconto l'imbarazzo",
-    "right": "Cambiamo discorso"
+    "question": "Quando cade qualocsa per terra",
+    "left": "Regola dei 5 secondi",
+    "right": "Cestino"
   },
   {
     "question": "Se potessi avere una notte con chiunque, chi sceglieresti?",
@@ -20,39 +20,39 @@ const gameCards = [
     "right": "Credere sempre alle bugie"
   },
   {
-    "question": "Se fossi costretto a scegliere, cosa sacrificheresti: il tuo telefono o la tua libertà per una settimana?",
-    "left": "Il mio telefono",
-    "right": "La mia libertà"
+    "question": "In un gruppo sei più",
+    "left": "Organizzatore",
+    "right": "Partecipante"
   },
   {
-    "question": "Qual è la bugia più grande che hai mai detto a un partner?",
-    "left": "Racconto la bugia",
-    "right": "Non ho mai mentito"
+    "question": "Se al ristorante il cibo arriva sbagliato",
+    "left": "Mangi lo stesso",
+    "right": "Lo rimandi indietro"
   },
   {
-    "question": "Se potessi leggere i pensieri delle persone per un giorno, lo faresti?",
-    "left": "Sì, lo farei",
-    "right": "No, mi spaventa"
+    "question": "Mare o montagna",
+    "left": "Mare",
+    "right": "Montagna"
   },
   {
-    "question": "Preferiresti essere super intelligente ma infelice o mediamente intelligente ma sempre felice?",
-    "left": "Super intelligente ma infelice",
-    "right": "Mediamente intelligente ma felice"
+    "question": "Quando cucini",
+    "left": "Segui la ricetta",
+    "right": "Vai a sentimento"
   },
   {
-    "question": "Se dovessi scegliere tra denaro illimitato o amore vero per tutta la vita, cosa prendi?",
-    "left": "Denaro illimitato",
-    "right": "Amore vero"
+    "question": "Nell-amicizia conta di più",
+    "left": "Presenza",
+    "right": "Lealtà"
   },
   {
-    "question": "Qual è il tuo limite invalicabile in una relazione?",
-    "left": "Tradimento",
-    "right": "Mancanza di rispetto"
+    "question": "Per te è più difficile",
+    "left": "Dire di no",
+    "right": "Chiedere aiuto"
   },
   {
-    "question": "Se potessi cancellare un ricordo doloroso, lo faresti?",
-    "left": "Sì, lo cancellerei",
-    "right": "No, mi ha reso più forte"
+    "question": "Nella vita segui di più",
+    "left": "Emozione",
+    "right": "Ragione"
   },
   {
     "question": "Preferiresti essere molto bello/a ma stupido/a o brutto/a ma geniale?",
@@ -60,34 +60,34 @@ const gameCards = [
     "right": "Brutto/a ma geniale"
   },
   {
-    "question": "Qual è la cosa più audace che hai fatto per amore?",
-    "left": "Racconto l'audacia",
-    "right": "Non ho mai fatto nulla di audace"
+    "question": "Ti attrae di più",
+    "left": "Il mistero",
+    "right": "La sicurezza"
   },
   {
-    "question": "Se dovessi scegliere tra perdere tutte le tue foto o perdere tutti i tuoi amici, cosa scegli?",
-    "left": "Perdere tutte le foto",
-    "right": "Perdere tutti gli amici"
+    "question": "Karaoke",
+    "left": "Tutta la sera al bar",
+    "right": "Tutta la sera al microfono"
   },
   {
-    "question": "Preferiresti sempre dire la verità o sempre dire bugie utili?",
-    "left": "Sempre dire la verità",
-    "right": "Sempre dire bugie utili"
+    "question": "Una vacanza sugli scii",
+    "left": "Solo sulle piste",
+    "right": "A base di fonduta e vino bianco"
   },
   {
     "question": "Se potessi rivivere un giorno della tua vita infinite volte, quale sceglieresti?",
-    "left": "Un giorno felice",
-    "right": "Un giorno da dimenticare"
+    "left": "Un giorno da bambino",
+    "right": "Un giorno da adulto"
   },
   {
-    "question": "Qual è la tua paura più irrazionale?",
-    "left": "Racconto la paura",
-    "right": "Non ho paure irrazionali"
+    "question": "Preferiresti essere",
+    "left": "Una persona famosa",
+    "right": "Una persona ricca"
   },
   {
-    "question": "Se potessi controllare il tempo per un giorno, come lo useresti?",
-    "left": "Per i miei scopi",
-    "right": "Per aiutare gli altri"
+    "question": "Una vita intera senza",
+    "left": "Telefono",
+    "right": "Carta igienica"
   },
   {
     "question": "Preferiresti essere il/la più bello/a del mondo ma solo per un giorno, o mediamente bello/a per tutta la vita?",
@@ -100,9 +100,9 @@ const gameCards = [
     "right": "Dimenticare tutto il male"
   },
   {
-    "question": "Qual è il segreto che non hai mai confessato a nessuno?",
-    "left": "Racconto il segreto",
-    "right": "Non ho segreti"
+    "question": "Fai sesso",
+    "left": "In una spiaggia affollata",
+    "right": "In un igloo"
   },
   {
     "question": "Se potessi essere immortale ma solo watching others die, lo faresti?",
@@ -120,14 +120,14 @@ const gameCards = [
     "right": "Perdere tutti i ricordi"
   },
   {
-    "question": "Qual è la bugia che ti ha fatto sentire più in colpa?",
-    "left": "Racconto la bugia",
-    "right": "Non ho mai mentito"
+    "question": "I peggiori vicini",
+    "left": "Una famiglia con 3 figli che piangono di continuo",
+    "right": "Una coppia che fa sesso tutto il giorno"
   },
   {
-    "question": "Se potessi chiedere una cosa a chiunque al mondo, cosa chiederesti e a chi?",
-    "left": "Ricchezza a Bill Gates",
-    "right": "Saggezza a un filosofo"
+    "question": "Mentre sei al bar",
+    "left": "Questi drink li pag io",
+    "right": "Ho dimenticato il portafogli"
   },
   {
     "question": "Preferiresti vivere in un mondo senza colori o senza suoni?",
@@ -150,19 +150,19 @@ const gameCards = [
     "right": "No, tengo a tutti"
   },
   {
-    "question": "Preferiresti essere famoso per una buona ragione o completamente ignoto?",
-    "left": "Famoso per una buona ragione",
-    "right": "Completamente ignoto"
+    "question": "Quando ti annoi",
+    "left": "Mangi di continuo",
+    "right": "Ti spari Netflix tutto il giorno"
   },
   {
-    "question": "Se dovessi scegliere tra perdere tutti i tuoi capelli o diventare calvo/a strategicamente, cosa scegli?",
-    "left": "Perdere tutti i capelli",
-    "right": "Divento calvo/a strategicamente"
+    "question": "Auto tamarra",
+    "left": "Verniciatura con fiamme",
+    "right": "Impianto audio epico"
   },
   {
-    "question": "Qual è la cosa più imbarazzante che hai fatto al lavoro?",
-    "left": "Racconto l'imbarazzo",
-    "right": "Non ho mai fatto nulla di imbarazzante"
+    "question": "Se potessi rinascere",
+    "left": "Cambierei sesso",
+    "right": "Lo manterrei"
   },
   {
     "question": "Se potessi vivere in qualsiasi epoca storica, quale sceglieresti?",
@@ -175,19 +175,19 @@ const gameCards = [
     "right": "Mediocre in qualcosa che amo"
   },
   {
-    "question": "Se dovessi scegliere tra avere sempre ragione o essere sempre simpatico, cosa prendi?",
-    "left": "Avere sempre ragione",
-    "right": "Essere sempre simpatico"
+    "question": "Francia",
+    "left": "Vino",
+    "right": "Formaggio"
   },
   {
-    "question": "Qual è la cosa più crudele che hai mai detto a qualcuno?",
-    "left": "Racconto la crudeltà",
-    "right": "Non ho mai detto nulla di crudele"
+    "question": "1 anno",
+    "left": "Di voto di silenzio",
+    "right": "Di voto di castità"
   },
   {
-    "question": "Se potessi cambiare il tuo passato, cosa modificheresti?",
-    "left": "Una decisione importante",
-    "right": "Niente, il passato è perfetto"
+    "question": "Venerdì sera",
+    "left": "Grande festa",
+    "right": "Serata intima con pochi amici"
   },
   {
     "question": "Preferiresti essere invidiato o compassionato?",
@@ -200,9 +200,9 @@ const gameCards = [
     "right": "Perdere l'udito"
   },
   {
-    "question": "Qual è il rimpianto più grande della tua vita?",
-    "left": "Racconto il rimpianto",
-    "right": "Non ho rimpianti"
+    "question": "Partita",
+    "left": "Risiko",
+    "right": "Monopoly"
   },
   {
     "question": "Se potessi essere l'unica persona al mondo con un superpotere, quale sceglieresti?",
@@ -210,9 +210,9 @@ const gameCards = [
     "right": "Invisibilità"
   },
   {
-    "question": "Preferiresti vivere in una società perfetta ma noiosa o in una società caotica ma interessante?",
-    "left": "Società perfetta ma noiosa",
-    "right": "Società caotica ma interessante"
+    "question": "Proposito per l-anno nuovo",
+    "left": "Mangiare più sano",
+    "right": "Fare più movimento"
   },
   {
     "question": "Se dovessi scegliere tra avere la capacità di volare o di respirare sott'acqua, cosa prendi?",
@@ -220,9 +220,9 @@ const gameCards = [
     "right": "Capacità di respirare sott'acqua"
   },
   {
-    "question": "Qual è la cosa più vergognosa che hai mai fatto per gelosia?",
-    "left": "Racconto la vergogna",
-    "right": "Non ho mai fatto nulla per gelosia"
+    "question": "Peggiore cosa da dire a un bambino",
+    "left": "Non avrai mai successo nella vita",
+    "right": "Babbo Natale non esiste"
   },
   {
     "question": "Se potessi chiedere perdono a una persona che non c'è più, a chi chiederesti perdono?",
@@ -235,34 +235,34 @@ const gameCards = [
     "right": "Stupido ma amato"
   },
   {
-    "question": "Se dovessi scegliere tra perdere tutti i tuoi soldi o perdere la tua identità, cosa scegli?",
-    "left": "Perdere tutti i soldi",
-    "right": "Perdere la mia identità"
+    "question": "Rinunciare per sempre a ",
+    "left": "Farti la doccia",
+    "right": "Lavarti i denti"
   },
   {
-    "question": "Qual è la bugia più bianca che hai mai detto?",
-    "left": "Racconto la bugia",
-    "right": "Non ho mai detto bugie bianche"
+    "question": "Di fronte a un problema",
+    "left": "Ti arrabbi",
+    "right": "Scoppi a piangere"
   },
   {
-    "question": "Se potessi vivere per sempre ma invecchiando lentamente, lo faresti?",
-    "left": "Sì, lo farei",
-    "right": "No, preferisco una vita normale"
+    "question": "Dopo la tua morte",
+    "left": "Ti reincarni in una mosca",
+    "right": "Vieni condannato a perseguitare chi amavi"
   },
   {
-    "question": "Preferiresti essere ricco e solo o povero ma circondato dall'amore?",
-    "left": "Ricco e solo",
-    "right": "Povero ma circondato dall'amore"
+    "question": "Creare in laboratorio",
+    "left": "T-rex",
+    "right": "Unicorni"
   },
   {
-    "question": "Se dovessi scegliere tra avere un lavoro che ami ma pagato poco o un lavoro che odi ma pagato bene, cosa prendi?",
+    "question": "È meglio",
     "left": "Lavoro che amo ma pagato poco",
     "right": "Lavoro che odio ma pagato bene"
   },
   {
-    "question": "Qual è la cosa più imbarazzante che hai fatto davanti ai tuoi genitori?",
-    "left": "Racconto l'imbarazzo",
-    "right": "Non ho mai fatto nulla di imbarazzante"
+    "question": "Maratona",
+    "left": "I Simpson",
+    "right": "I Griffin"
   },
   {
     "question": "Se potessi tornare indietro nel tempo per salvare una persona, lo faresti?",

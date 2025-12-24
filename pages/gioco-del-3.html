@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gioco del 3 - Pigiama Party</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome per icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+    
+    <style>
+        /* Reset e base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', cursive;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Background con pattern */
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 3px, transparent 3px),
+                radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 3px, transparent 3px);
+            background-size: 60px 60px;
+            animation: patternMove 25s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes patternMove {
+            0% { background-position: 0 0, 30px 30px; }
+            100% { background-position: 60px 60px, 90px 90px; }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header.hidden {
+            display: none;
+        }
+
+        .main-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #fff, #f0f0f0, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3)); }
+            100% { filter: drop-shadow(2px 2px 20px rgba(255, 255, 255, 0.8)); }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Container principale */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 200px);
+            padding: 2rem;
+        }
+
+        /* Area di gioco - Layout a due colonne */
+        .game-area {
+            display: flex;
+            gap: 4rem;
+            width: 100%;
+            align-items: center;
+        }
+
+        /* Sezione dadi (sinistra) */
+        .dice-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        /* Contenitore dadi 3D */
+        .dice-container {
+            display: flex;
+            gap: 4rem;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+            margin: 2rem 0;
+        }
+
+        /* Sezione risultati (destra) */
+        .results-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Dadi 3D veri */
+        .dice-3d {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 2s ease-in-out;
+            cursor: pointer;
+        }
+
+        .dice-3d.rolling {
+            animation: diceRoll 2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+
+        @keyframes diceRoll {
+            0% { 
+                transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateY(0px) translateX(0px);
+            }
+            25% { 
+                transform: rotateX(720deg) rotateY(360deg) rotateZ(180deg) translateY(-100px) translateX(50px);
+            }
+            50% { 
+                transform: rotateX(1080deg) rotateY(720deg) rotateZ(360deg) translateY(-150px) translateX(-30px);
+            }
+            75% { 
+                transform: rotateX(1440deg) rotateY(1080deg) rotateZ(540deg) translateY(-50px) translateX(20px);
+            }
+            100% { 
+                transform: rotateX(1800deg) rotateY(1440deg) rotateZ(720deg) translateY(0px) translateX(0px);
+            }
+        }
+
+        /* Classi per movimenti casuali diversi */
+        .random-move-1 {
+            animation: randomRoll1 2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+
+        .random-move-2 {
+            animation: randomRoll2 2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+
+        .random-move-3 {
+            animation: randomRoll3 2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+
+        .random-move-4 {
+            animation: randomRoll4 2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+
+        @keyframes randomRoll1 {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateY(0px) translateX(0px); }
+            20% { transform: rotateX(540deg) rotateY(360deg) rotateZ(180deg) translateY(-120px) translateX(80px); }
+            40% { transform: rotateX(900deg) rotateY(540deg) rotateZ(270deg) translateY(-180px) translateX(-40px); }
+            60% { transform: rotateX(1260deg) rotateY(720deg) rotateZ(360deg) translateY(-160px) translateX(60px); }
+            80% { transform: rotateX(1620deg) rotateY(900deg) rotateZ(450deg) translateY(-80px) translateX(-20px); }
+            100% { transform: rotateX(1800deg) rotateY(1080deg) rotateZ(540deg) translateY(0px) translateX(0px); }
+        }
+
+        @keyframes randomRoll2 {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateY(0px) translateX(0px); }
+            25% { transform: rotateX(630deg) rotateY(450deg) rotateZ(200deg) translateY(-130px) translateX(-60px); }
+            50% { transform: rotateX(990deg) rotateY(630deg) rotateZ(380deg) translateY(-170px) translateX(40px); }
+            75% { transform: rotateX(1350deg) rotateY(810deg) rotateZ(560deg) translateY(-70px) translateX(-30px); }
+            100% { transform: rotateX(1710deg) rotateY(990deg) rotateZ(640deg) translateY(0px) translateX(0px); }
+        }
+
+        @keyframes randomRoll3 {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateY(0px) translateX(0px); }
+            30% { transform: rotateX(660deg) rotateY(380deg) rotateZ(160deg) translateY(-110px) translateX(70px); }
+            60% { transform: rotateX(1020deg) rotateY(760deg) rotateZ(340deg) translateY(-190px) translateX(-50px); }
+            100% { transform: rotateX(1680deg) rotateY(1140deg) rotateZ(520deg) translateY(0px) translateX(0px); }
+        }
+
+        @keyframes randomRoll4 {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateY(0px) translateX(0px); }
+            15% { transform: rotateX(480deg) rotateY(420deg) rotateZ(140deg) translateY(-100px) translateX(-80px); }
+            35% { transform: rotateX(840deg) rotateY(600deg) rotateZ(280deg) translateY(-140px) translateX(50px); }
+            55% { transform: rotateX(1200deg) rotateY(780deg) rotateZ(420deg) translateY(-120px) translateX(-30px); }
+            75% { transform: rotateX(1560deg) rotateY(960deg) rotateZ(560deg) translateY(-60px) translateX(40px); }
+            100% { transform: rotateX(1920deg) rotateY(1140deg) rotateZ(700deg) translateY(0px) translateX(0px); }
+        }
+
+        /* Facce del dado 3D */
+        .dice-face {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 
+                inset 0 0 20px rgba(0,0,0,0.1),
+                0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Posizioni delle facce per creare un vero cubo */
+        .front { 
+            transform: translateZ(60px); 
+        }
+        .back { 
+            transform: rotateY(180deg) translateZ(60px); 
+        }
+        .right { 
+            transform: rotateY(90deg) translateZ(60px); 
+        }
+        .left { 
+            transform: rotateY(-90deg) translateZ(60px); 
+        }
+        .top { 
+            transform: rotateX(90deg) translateZ(60px); 
+        }
+        .bottom { 
+            transform: rotateX(-90deg) translateZ(60px); 
+        }
+
+        /* Punti sui dadi */
+        .pip {
+            width: 20px;
+            height: 20px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Posizionamento specifico per ogni faccia del dado */
+        
+        /* Faccia 1 (front) - 1 punto al centro */
+        .front {
+            justify-content: center;
+            align-items: center;
+        }
+        .front .pip:nth-child(1) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 25px;
+            height: 25px;
+        }
+        /* Nascondi punti extra sulla faccia 1 */
+        .front .pip:nth-child(n+2) { display: none; }
+
+        /* Faccia 2 (right) - 2 punti in diagonale */
+        .right {
+            justify-content: center;
+            align-items: center;
+        }
+        .right .pip:nth-child(1) {
+            top: 20px;
+            left: 20px;
+        }
+        .right .pip:nth-child(2) {
+            bottom: 20px;
+            right: 20px;
+        }
+        /* Nascondi punti extra sulla faccia 2 */
+        .right .pip:nth-child(n+3) { display: none; }
+
+        /* Faccia 3 (left) - 3 punti in diagonale con centro */
+        .left {
+            justify-content: center;
+            align-items: center;
+        }
+        .left .pip:nth-child(1) {
+            top: 20px;
+            left: 20px;
+        }
+        .left .pip:nth-child(2) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .left .pip:nth-child(3) {
+            bottom: 20px;
+            right: 20px;
+        }
+        /* Nascondi punti extra sulla faccia 3 */
+        .left .pip:nth-child(n+4) { display: none; }
+
+        /* Faccia 4 (back) - 4 punti agli angoli */
+        .back {
+            justify-content: center;
+            align-items: center;
+        }
+        .back .pip:nth-child(1) {
+            top: 20px;
+            left: 20px;
+        }
+        .back .pip:nth-child(2) {
+            top: 20px;
+            right: 20px;
+        }
+        .back .pip:nth-child(3) {
+            bottom: 20px;
+            left: 20px;
+        }
+        .back .pip:nth-child(4) {
+            bottom: 20px;
+            right: 20px;
+        }
+        /* Nascondi punti extra sulla faccia 4 */
+        .back .pip:nth-child(n+5) { display: none; }
+
+        /* Faccia 5 (top) - 5 punti (4 angoli + centro) */
+        .top {
+            justify-content: center;
+            align-items: center;
+        }
+        .top .pip:nth-child(1) {
+            top: 20px;
+            left: 20px;
+        }
+        .top .pip:nth-child(2) {
+            top: 20px;
+            right: 20px;
+        }
+        .top .pip:nth-child(3) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .top .pip:nth-child(4) {
+            bottom: 20px;
+            left: 20px;
+        }
+        .top .pip:nth-child(5) {
+            bottom: 20px;
+            right: 20px;
+        }
+        /* Nascondi punti extra sulla faccia 5 */
+        .top .pip:nth-child(n+6) { display: none; }
+
+        /* Faccia 6 (bottom) - 6 punti (3 per lato) */
+        .bottom {
+            justify-content: center;
+            align-items: center;
+        }
+        .bottom .pip:nth-child(1) {
+            top: 20px;
+            left: 20px;
+        }
+        .bottom .pip:nth-child(2) {
+            top: 20px;
+            right: 20px;
+        }
+        .bottom .pip:nth-child(3) {
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+        }
+        .bottom .pip:nth-child(4) {
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+        }
+        .bottom .pip:nth-child(5) {
+            bottom: 20px;
+            left: 20px;
+        }
+        .bottom .pip:nth-child(6) {
+            bottom: 20px;
+            right: 20px;
+        }
+
+        /* Risultati */
+        .results-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            min-width: 300px;
+        }
+
+        .results-title {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .individual-results {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .dice-result {
+            text-align: center;
+        }
+
+        .dice-label {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .dice-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            min-height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sum-result {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .sum-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .sum-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            min-height: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Messaggio a schermo */
+        .message-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            width: 50vw;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .message-text {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            line-height: 1.4;
+        }
+
+        .message-text.show {
+            opacity: 1;
+        }
+
+        /* Effetto lampeggiante per UOMO DEL 3 */
+        .blinking-text {
+            animation: blinking 1s infinite;
+            color: #ffeb3b;
+            text-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffeb3b;
+            font-weight: bold;
+        }
+
+        @keyframes blinking {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Pulsante Indietro */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 1rem;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* Animazioni */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dice-container,
+        .results-container,
+        .message-container {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Effetti speciali */
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            }
+            to {
+                box-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            .dice-container {
+                gap: 4rem;
+            }
+            
+            .dice-3d {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .dice-face {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .front, .back, .right, .left, .top, .bottom {
+                transform: translateZ(50px);
+            }
+            
+            .right { transform: rotateY(90deg) translateZ(50px); }
+            .left { transform: rotateY(-90deg) translateZ(50px); }
+            .top { transform: rotateX(90deg) translateZ(50px); }
+            .bottom { transform: rotateX(-90deg) translateZ(50px); }
+            
+            .individual-results {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dice-container {
+                gap: 2rem;
+            }
+            
+            .dice-3d {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .dice-face {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .front, .back, .right, .left, .top, .bottom {
+                transform: translateZ(40px);
+            }
+            
+            .right { transform: rotateY(90deg) translateZ(40px); }
+            .left { transform: rotateY(-90deg) translateZ(40px); }
+            .top { transform: rotateX(90deg) translateZ(40px); }
+            .bottom { transform: rotateX(-90deg) translateZ(40px); }
+            
+            .results-container {
+                padding: 1.5rem;
+            }
+            
+            .sum-value {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background pattern -->
+    <div class="background-pattern"></div>
+    
+    <!-- Pulsante indietro -->
+    <button class="back-button" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    
+    <!-- Header -->
+    <header class="header" id="gameHeader">
+        <h1 class="main-title">🎲 Gioco del 3 🎲</h1>
+        <p class="subtitle">Lancia i dadi e che vinca il migliore!</p>
+    </header>
+    
+    <!-- Container principale -->
+    <div class="container">
+        <div class="game-area">
+            <!-- Sezione Dadi (Sinistra) -->
+            <div class="dice-section">
+                <!-- Contenitore dadi 3D -->
+                <div class="dice-container">
+                    <!-- Dado 1 -->
+                    <div class="dice-3d" id="dice1">
+                        <!-- Faccia 1 (front) - 1 punto -->
+                        <div class="dice-face front">
+                            <div class="pip"></div>
+                        </div>
+                        <!-- Faccia 2 (right) - 2 punti -->
+                        <div class="dice-face right">
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                        </div>
+                        <!-- Faccia 3 (left) - 3 punti -->
+                        <div class="dice-face left">
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                        </div>
+                        <!-- Faccia 4 (back) - 4 punti -->
+                        <div class="dice-face back">
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                        </div>
+                        <!-- Faccia 5 (top) - 5 punti -->
+                        <div class="dice-face top">
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                        </div>
+                        <!-- Faccia 6 (bottom) - 6 punti -->
+                        <div class="dice-face bottom">
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dado 2 -->
+                    <div class="dice-3d" id="dice2">
+                        <!-- Faccia 1 (front) - 1 punto -->
+                        <div class="dice-face front">
+                            <div class="pip"></div>
+                        </div>
+                        <!-- Faccia 2 (right) - 2 punti -->
+                        <div class="dice-face right">
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                        </div>
+                        <!-- Faccia 3 (left) - 3 punti -->
+                        <div class="dice-face left">
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                        </div>
+                        <!-- Faccia 4 (back) - 4 punti -->
+                        <div class="dice-face back">
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                        </div>
+                        <!-- Faccia 5 (top) - 5 punti -->
+                        <div class="dice-face top">
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                        </div>
+                        <!-- Faccia 6 (bottom) - 6 punti -->
+                        <div class="dice-face bottom">
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                            <div class="pip"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sezione Risultati (Destra) -->
+            <div class="results-section">
+                <!-- Risultati -->
+                <div class="results-container">
+                    <div class="results-title">🎯 Risultati</div>
+                    <div class="individual-results">
+                        <div class="dice-result">
+                            <div class="dice-label">Dado 1</div>
+                            <div class="dice-value" id="dice1Result">-</div>
+                        </div>
+                        <div class="dice-result">
+                            <div class="dice-label">Dado 2</div>
+                            <div class="dice-value" id="dice2Result">-</div>
+                        </div>
+                    </div>
+                    <div class="sum-result">
+                        <div class="sum-label">Somma</div>
+                        <div class="sum-value" id="sumResult">-</div>
+                    </div>
+                </div>
+                
+                <!-- Messaggio a schermo -->
+                <div class="message-container">
+                    <div class="message-text" id="messageText">Premi SPAZIO o clicca per lanciare i dadi!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Stato globale del gioco
+        let gameState = {
+            dice1: null,
+            dice2: null,
+            sum: null,
+            isRolling: false,
+            lastRoll: null
+        };
+
+        // Funzioni per ottenere i risultati (esportabili per switch case)
+        window.getDice1Value = function() {
+            return gameState.dice1;
+        };
+
+        window.getDice2Value = function() {
+            return gameState.dice2;
+        };
+
+        window.getDiceSum = function() {
+            return gameState.sum;
+        };
+
+        window.getLastRoll = function() {
+            return gameState.lastRoll;
+        };
+
+        // Funzione per impostare messaggio personalizzato
+        window.setGameMessage = function(message) {
+            const messageElement = document.getElementById('messageText');
+            messageElement.innerHTML = message;
+            messageElement.classList.add('show');
+            
+            // Il messaggio rimane sempre visibile
+        };
+
+        // Inizializzazione
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎲 Gioco del 3 inizializzato con dadi 3D!');
+            setupEventListeners();
+            loadGameState();
+            showInitialMessage();
+        });
+
+        // Configurazione event listeners
+        function setupEventListeners() {
+            // Click ovunque per lanciare i dadi
+            document.addEventListener('click', handleDiceThrow);
+            
+            // Barra spaziatrice
+            document.addEventListener('keydown', function(event) {
+                if (event.code === 'Space' || event.keyCode === 32) {
+                    event.preventDefault();
+                    handleDiceThrow();
+                }
+            });
+            
+            // Prevenzione del comportamento di default su mobile
+            document.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                handleDiceThrow();
+            });
+            
+            // Gestione resize per responsiveness
+            window.addEventListener('resize', handleResize);
+        }
+
+        // Gestione lancio dadi
+        function handleDiceThrow() {
+            if (gameState.isRolling) {
+                console.log('⚠️ I dadi stanno già girando...');
+                return;
+            }
+            
+            console.log('🎲 Avvio lancio dadi 3D!');
+            rollDice();
+        }
+
+        // Lancio dei dadi con animazione
+        function rollDice() {
+            gameState.isRolling = true;
+            
+            // Genera risultati casuali
+            const dice1Value = Math.floor(Math.random() * 6) + 1;
+            const dice2Value = Math.floor(Math.random() * 6) + 1;
+            const sum = dice1Value + dice2Value;
+            
+            // Aggiorna stato
+            gameState.dice1 = dice1Value;
+            gameState.dice2 = dice2Value;
+            gameState.sum = sum;
+            gameState.lastRoll = {
+                dice1: dice1Value,
+                dice2: dice2Value,
+                sum: sum,
+                timestamp: Date.now()
+            };
+            
+            // Aggiungi classe rolling con movimento casuale
+            const dice1 = document.getElementById('dice1');
+            const dice2 = document.getElementById('dice2');
+            
+            // Scegli casualmente una delle 4 animazioni diverse
+            const randomMove = Math.floor(Math.random() * 4) + 1;
+            dice1.classList.add('rolling', `random-move-${randomMove}`);
+            dice2.classList.add('rolling', `random-move-${randomMove}`);
+            
+            // Applica rotazioni specifiche per il risultato 3D
+            setTimeout(() => {
+                applyDice3DRotation(dice1, dice1Value);
+                applyDice3DRotation(dice2, dice2Value);
+            }, 100);
+            
+            // Termina animazione
+            setTimeout(() => {
+                endRollAnimation();
+                saveGameState();
+                
+                // Mostra messaggio personalizzato
+                showCustomMessage(dice1Value, dice2Value, sum);
+                
+            }, 2000);
+        }
+
+        // Applica rotazione 3D specifica al dado
+        function applyDice3DRotation(diceElement, value) {
+            // Rotazioni specifiche per mostrare la faccia corretta
+            const rotations = {
+                1: 'rotateX(0deg) rotateY(0deg)',      // Front
+                2: 'rotateX(0deg) rotateY(-90deg)',    // Right
+                3: 'rotateX(0deg) rotateY(90deg)',     // Left  
+                4: 'rotateX(0deg) rotateY(180deg)',    // Back
+                5: 'rotateX(-90deg) rotateY(0deg)',    // Top
+                6: 'rotateX(90deg) rotateY(0deg)'      // Bottom
+            };
+            
+            diceElement.style.transform = rotations[value];
+        }
+
+        // Aggiorna visualizzazione risultati
+        function updateResults(dice1Value, dice2Value, sum) {
+            document.getElementById('dice1Result').textContent = dice1Value;
+            document.getElementById('dice2Result').textContent = dice2Value;
+            document.getElementById('sumResult').textContent = sum;
+        }
+
+        // Termina animazione lancio
+        function endRollAnimation() {
+            gameState.isRolling = false;
+            
+            const dice1 = document.getElementById('dice1');
+            const dice2 = document.getElementById('dice2');
+            
+            // Rimuovi tutte le classi di animazione
+            dice1.className = 'dice-3d';
+            dice2.className = 'dice-3d';
+            
+            // Aggiorna risultati solo dopo che l'animazione è finita
+            updateResults(gameState.dice1, gameState.dice2, gameState.sum);
+            
+            console.log('✅ Lancio completato!');
+        }
+
+        // Messaggio iniziale
+        function showInitialMessage() {
+            setTimeout(() => {
+                const messageElement = document.getElementById('messageText');
+                messageElement.classList.add('show');
+            }, 1000);
+        }
+
+        // Mostra messaggio personalizzato basato sui risultati
+        function showCustomMessage(dice1, dice2, sum) {
+            let message = '';
+            
+            // Regole specifiche per il gioco del bevitori
+            if (sum === 7) {
+                message = '🍺 Bevono tutti!';
+            } else if (sum === 5) {
+                message = '🍺 Beve alla sinistra ⬅️';
+            } else if (sum === 9) {
+                message = '🍺 Beve alla destra ➡️';
+            } else if (sum === 3 || sum === 11) {
+                message = '🍺 Beve chi hai di fronte ⬆️';
+            } else if (sum === 2) {
+                message = `🍺 Beve il più giovane 👶🏻`;
+            } else if (sum === 12) {
+                message = `🍺 Beve il più vecchio 👴🏻`;
+            } else {
+                // Messaggio generico per altri risultati
+                //message = `🎲 Risultato: ${dice1} + ${dice2} = ${sum}`;
+                message = '-';
+            }
+            
+            // Regola speciale per "UOMO DEL 3"
+            const hasThree = (dice1 === 3 || dice2 === 3);
+            const isThreeSum = (sum === 3);
+            const isOnePlusTwo = ((dice1 === 1 && dice2 === 2) || (dice1 === 2 && dice2 === 1));
+            
+            if (hasThree || isThreeSum || isOnePlusTwo) {
+                message += '<br><span class="blinking-text">👨 UOMO DEL 3!</span>';
+            }
+
+            // Regola speciale doppio risultato
+            if (dice1 === dice2) {
+                message += `<br><span class="blinking-text">🍺 Dai ${dice1} sorsi a chi vuoi!</span>`;
+            }
+            
+            setGameMessage(message);
+        }
+
+        // Salva stato del gioco
+        function saveGameState() {
+            localStorage.setItem('gameOf3State', JSON.stringify({
+                lastRoll: gameState.lastRoll,
+                totalRolls: getTotalRolls() + 1
+            }));
+        }
+
+        // Carica stato del gioco
+        function loadGameState() {
+            const saved = localStorage.getItem('gameOf3State');
+            if (saved) {
+                try {
+                    const state = JSON.parse(saved);
+                    if (state.lastRoll) {
+                        gameState.lastRoll = state.lastRoll;
+                        console.log('📋 Stato caricato:', state);
+                    }
+                } catch (error) {
+                    console.error('Errore caricamento stato:', error);
+                }
+            }
+        }
+
+        // Ottieni numero totale di lanci
+        function getTotalRolls() {
+            const saved = localStorage.getItem('gameOf3State');
+            if (saved) {
+                try {
+                    const state = JSON.parse(saved);
+                    return state.totalRolls || 0;
+                } catch (error) {
+                    return 0;
+                }
+            }
+            return 0;
+        }
+
+        // Torna indietro
+        function goBack() {
+            if (confirm('Sei sicuro di voler tornare al catalogo?')) {
+                window.history.back();
+            }
+        }
+
+        // Gestione resize
+        function handleResize() {
+            console.log('📱 Finestra ridimensionata');
+        }
+
+        // Debug function
+        window.debugGameOf3 = function() {
+            console.log('🎲 Debug Gioco del 3:', {
+                state: gameState,
+                totalRolls: getTotalRolls(),
+                dice1Value: getDice1Value(),
+                dice2Value: getDice2Value(),
+                sum: getDiceSum(),
+                lastRoll: getLastRoll()
+            });
+        };
+
+        // Console art
+        console.log(`
+        🎲 GIOCO DEL 3 - DADI 3D 🎲
+        ═══════════════════════════
+        
+        🎯 Dadi tridimensionali veri
+        🎲 Risultati realistici
+        ⚡ Animazioni fluide 3D
+        
+        Codice con ❤️ per il divertimento
+        `);
+    </script>
+</body>
+</html>

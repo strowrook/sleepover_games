@@ -207,6 +207,12 @@ document.addEventListener('DOMContentLoaded', function() {
         // Avvia audio se disponibile
         if (isAudioLoaded) {
             toggleAudio();
+
+            // Attiva l'effetto transizione dell'immagine di sfondo
+            activateBackgroundTransition();
+
+            // Mostra il pulsante per il catalogo dopo aver premuto "Clicca per la magia!"
+            showCatalogButton();
         }
         
         // Effetto speciale sul titolo
