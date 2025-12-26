@@ -640,6 +640,12 @@
     <!-- Background pattern -->
     <div class="background-pattern"></div>
     
+    <!-- Audio di sottofondo -->
+    <audio id="backgroundMusic" loop>
+        <source src="../music/3_background.mp3" type="audio/mpeg">
+        Il tuo browser non supporta l'elemento audio.
+    </audio>
+    
     <!-- Pulsante indietro -->
     <button class="back-button" onclick="goBack()">
         <i class="fas fa-arrow-left"></i>
@@ -817,6 +823,9 @@
             setupEventListeners();
             loadGameState();
             showInitialMessage();
+            
+            // Avvia automaticamente la musica di sottofondo
+            startBackgroundMusic();
         });
 
         // Configurazione event listeners
@@ -1024,9 +1033,45 @@
             return 0;
         }
 
+        // Avvia musica di sottofondo
+        function startBackgroundMusic() {
+            const backgroundMusic = document.getElementById('backgroundMusic');
+            if (backgroundMusic) {
+                // Avvia l'audio automaticamente
+                backgroundMusic.play().then(() => {
+                    console.log('🎵 Musica di sottofondo avviata!');
+                }).catch(error => {
+                    console.log('⚠️ Autoplay bloccato dal browser. L\'audio si avvierà al primo click.', error);
+                    
+                    // Aggiungi listener per il primo click/interazione
+                    const startAudioOnFirstInteraction = () => {
+                        backgroundMusic.play().then(() => {
+                            console.log('🎵 Musica avviata dopo l\'interazione!');
+                        }).catch(e => console.log('Errore riproduzione audio:', e));
+                        
+                        // Rimuovi i listener dopo il primo uso
+                        document.removeEventListener('click', startAudioOnFirstInteraction);
+                        document.removeEventListener('keydown', startAudioOnFirstInteraction);
+                        document.removeEventListener('touchstart', startAudioOnFirstInteraction);
+                    };
+                    
+                    document.addEventListener('click', startAudioOnFirstInteraction);
+                    document.addEventListener('keydown', startAudioOnFirstInteraction);
+                    document.addEventListener('touchstart', startAudioOnFirstInteraction);
+                });
+            }
+        }
+
         // Torna indietro
         function goBack() {
             if (confirm('Sei sicuro di voler tornare al catalogo?')) {
+                // Ferma la musica di sottofondo
+                const backgroundMusic = document.getElementById('backgroundMusic');
+                if (backgroundMusic) {
+                    backgroundMusic.pause();
+                    backgroundMusic.currentTime = 0;
+                }
+                
                 window.history.back();
             }
         }

@@ -233,6 +233,31 @@
             transform: scale(1.1);
         }
 
+        /* Pulsante reset dati */
+        .reset-button {
+            position: fixed;
+            top: 20px;
+            left: 70px;
+            background: rgba(255, 107, 107, 0.8);
+            border: none;
+            padding: 0.5rem;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 107, 0.6);
+            z-index: 1000;
+        }
+
+        .reset-button:hover {
+            background: rgba(255, 107, 107, 1);
+            transform: scale(1.1);
+        }
+
         /* Cursore normale ripristinato */
         body {
             cursor: pointer;
@@ -591,6 +616,72 @@
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
         }
 
+        .modal-boardgame-content {
+            background-image: url('../image/boardgame_background.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .modal-boardgame-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 25px;
+            z-index: 1;
+        }
+
+        .modal-boardgame-content > * {
+            z-index: 2;
+        }
+
+        .modal-boardgame-content .modal-title {
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-boardgame-content .modal-description {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-karaoke-content {
+            background-image: url('../image/karaoke_background.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .modal-karaoke-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 25px;
+            z-index: 1;
+        }
+
+        .modal-karaoke-content > * {
+            z-index: 2;
+        }
+
+        .modal-karaoke-content .modal-title {
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-karaoke-content .modal-description {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
         /* Audio controls */
         .modal-body audio {
             margin-top: 2rem;
@@ -707,6 +798,11 @@
         <i class="fas fa-arrow-left"></i>
     </button>
     
+    <!-- Pulsante reset dati -->
+    <button class="reset-button" onclick="resetAllData()" title="Pulisci tutti i dati salvati">
+        <i class="fas fa-trash-alt"></i>
+    </button>
+    
     <!-- Pulsante ruota della fortuna -->
     <button class="fortune-wheel-button" onclick="activateFortuneWheel()">
         <div class="wheel-pointer">
@@ -787,6 +883,32 @@
         </div>
     </div>
     
+    <!-- Modal per Gioco da tavolo -->
+    <div id="modal-boardgame" class="modal-overlay">
+        <div class="modal-content modal-boardgame-content">
+            <button class="modal-close" onclick="closeModal('modal-boardgame')">&times;</button>
+            <div class="modal-body">
+                <audio id="boardgame-audio" loop>
+                    <source src="../music/boardgame_background.mp3" type="audio/mpeg">
+                    Il tuo browser non supporta l'elemento audio.
+                </audio>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal per Karaoke -->
+    <div id="modal-karaoke" class="modal-overlay">
+        <div class="modal-content modal-karaoke-content">
+            <button class="modal-close" onclick="closeModal('modal-karaoke')">&times;</button>
+            <div class="modal-body">
+                <audio id="karaoke-audio" loop>
+                    <source src="../music/karaoke_background.mp3" type="audio/mpeg">
+                    Il tuo browser non supporta l'elemento audio.
+                </audio>
+            </div>
+        </div>
+    </div>
+    
     <!-- Header -->
     <header class="header">
         <h1 class="main-title">🛌 Catalogo Party 🛌</h1>
@@ -859,39 +981,82 @@
         
         // Inizializzazione
         document.addEventListener('DOMContentLoaded', function() {
+            migrateOldData();
             loadCompletedStates();
             setupCardClickHandlers();
             console.log('🛌 Catalogo Pigiama Party caricato!');
         });
         
-        // Carica gli stati completati dai cookie
+        // Migra i dati dai vecchi cookie al localStorage
+        function migrateOldData() {
+            const oldCookieData = getCookie('completedCards');
+            if (oldCookieData) {
+                console.log('🔄 Migrazione dati da cookie a localStorage...');
+                
+                try {
+                    // Converti i dati dal formato vecchio (stringa separata da virgole) a JSON
+                    const cardIds = oldCookieData.split(',').filter(id => id.trim());
+                    if (cardIds.length > 0) {
+                        localStorage.setItem('completedCards', JSON.stringify(cardIds));
+                        console.log(`✅ Migrati ${cardIds.length} stati completati da cookie`);
+                    }
+                    
+                    // Rimuovi il vecchio cookie
+                    setCookie('completedCards', '', -1);
+                    console.log('🗑️ Rimosso vecchio cookie completedCards');
+                    
+                } catch (error) {
+                    console.error('❌ Errore durante la migrazione:', error);
+                    // In caso di errore, rimuovi il cookie corrotto
+                    setCookie('completedCards', '', -1);
+                }
+            }
+        }
+
+        // Carica gli stati completati dal localStorage
         function loadCompletedStates() {
             // Prima rimuovi tutte le classi completed
             document.querySelectorAll('.product-card.completed').forEach(card => {
                 card.classList.remove('completed');
             });
             
-            // Poi aggiungi solo quelle presenti nei cookie
-            const completedCards = getCookie('completedCards');
+            // Poi aggiungi solo quelle presenti nel localStorage
+            const completedCards = localStorage.getItem('completedCards');
             if (completedCards) {
-                const cardIds = completedCards.split(',');
-                cardIds.forEach(cardId => {
-                    const card = document.getElementById(cardId);
-                    if (card) {
-                        card.classList.add('completed');
-                    }
-                });
+                try {
+                    const cardIds = JSON.parse(completedCards);
+                    cardIds.forEach(cardId => {
+                        const card = document.getElementById(cardId);
+                        if (card) {
+                            card.classList.add('completed');
+                        }
+                    });
+                    console.log(`📋 Caricati stati completati: ${cardIds.length} carte`);
+                } catch (error) {
+                    console.error('Errore parsing localStorage completedCards:', error);
+                    localStorage.removeItem('completedCards'); // Pulisci dati corrotti
+                }
             }
         }
         
-        // Salva lo stato completato nei cookie
+        // Salva lo stato completato nel localStorage
         function saveCompletedState(cardId) {
-            const completedCards = getCookie('completedCards') || '';
-            const cardIds = completedCards ? completedCards.split(',') : [];
+            const completedCards = localStorage.getItem('completedCards') || '[]';
+            let cardIds;
+            
+            try {
+                cardIds = JSON.parse(completedCards);
+            } catch (error) {
+                console.error('Errore parsing localStorage, reset:', error);
+                cardIds = [];
+                localStorage.removeItem('completedCards');
+            }
 
             if (!cardIds.includes(cardId)) {
                 cardIds.push(cardId);
-                setCookie('completedCards', cardIds.join(','), 1); // Scade tra 1 anno
+                localStorage.setItem('completedCards', JSON.stringify(cardIds));
+                
+                console.log(`💾 Salvato stato completato per: ${cardId}`);
                 
                 // Rimuovi l'onclick dalla carta completata
                 const card = document.getElementById(cardId);
@@ -901,15 +1066,26 @@
             }
         }
 
-        // Rimuovi lo stato completato dai cookie
+        // Rimuovi lo stato completato dal localStorage
         function removeCompletedState(cardId) {
-            const completedCards = getCookie('completedCards') || '';
-            const cardIds = completedCards ? completedCards.split(',') : [];
+            const completedCards = localStorage.getItem('completedCards') || '[]';
+            let cardIds;
+            
+            try {
+                cardIds = JSON.parse(completedCards);
+            } catch (error) {
+                console.error('Errore parsing localStorage, reset:', error);
+                cardIds = [];
+                localStorage.removeItem('completedCards');
+                return;
+            }
 
             const index = cardIds.indexOf(cardId);
             if (index > -1) {
                 cardIds.splice(index, 1);
-                setCookie('completedCards', cardIds.join(','), 1); // Scade tra 1 anno
+                localStorage.setItem('completedCards', JSON.stringify(cardIds));
+                
+                console.log(`🗑️ Rimosso stato completato per: ${cardId}`);
                 
                 // La carta resettata è già configurata correttamente con data-page
             }
@@ -971,7 +1147,7 @@
                     if (clickCount === 1) {
                         const cardTitle = this.querySelector('.product-title').textContent;
 
-                        // Gestione speciale per card Nanna (card-7) e Skincare (card-0)
+                        // Gestione speciale per card Nanna (card-7), Skincare (card-0), Gioco da tavolo (card-4) e Karaoke (card-2)
                         if (cardId === 'card-7') {
                             // Modal Nanna
                             this.classList.add('completed');
@@ -983,6 +1159,18 @@
                             this.classList.add('completed');
                             saveCompletedState(cardId);
                             openModal('modal-relax');
+                            return;
+                        } else if (cardId === 'card-4') {
+                            // Modal Gioco da tavolo
+                            this.classList.add('completed');
+                            saveCompletedState(cardId);
+                            openModal('modal-boardgame');
+                            return;
+                        } else if (cardId === 'card-2') {
+                            // Modal Karaoke
+                            this.classList.add('completed');
+                            saveCompletedState(cardId);
+                            openModal('modal-karaoke');
                             return;
                         }
 
@@ -1017,6 +1205,16 @@
                     if (audio) {
                         audio.play().catch(e => console.log('Errore riproduzione audio relax:', e));
                     }
+                } else if (modalId === 'modal-boardgame') {
+                    const audio = document.getElementById('boardgame-audio');
+                    if (audio) {
+                        audio.play().catch(e => console.log('Errore riproduzione audio boardgame:', e));
+                    }
+                } else if (modalId === 'modal-karaoke') {
+                    const audio = document.getElementById('karaoke-audio');
+                    if (audio) {
+                        audio.play().catch(e => console.log('Errore riproduzione audio karaoke:', e));
+                    }
                 }
             }
         }
@@ -1035,6 +1233,18 @@
                     }
                 } else if (modalId === 'modal-relax') {
                     const audio = document.getElementById('relax-audio');
+                    if (audio) {
+                        audio.pause();
+                        audio.currentTime = 0; // Reset audio all'inizio
+                    }
+                } else if (modalId === 'modal-boardgame') {
+                    const audio = document.getElementById('boardgame-audio');
+                    if (audio) {
+                        audio.pause();
+                        audio.currentTime = 0; // Reset audio all'inizio
+                    }
+                } else if (modalId === 'modal-karaoke') {
+                    const audio = document.getElementById('karaoke-audio');
                     if (audio) {
                         audio.pause();
                         audio.currentTime = 0; // Reset audio all'inizio
@@ -1196,6 +1406,41 @@
         // Navigazione alle pagine specifiche
         function navigateToPage(pageName) {
             window.location.href = pageName;
+        }
+        
+        // Reset completo di tutti i dati salvati
+        function resetAllData() {
+            if (confirm('Sei sicuro di voler cancellare tutti i dati salvati? Questo rimuoverà tutti gli stati completati delle attività.')) {
+                console.log('🧹 Inizio reset completo dei dati...');
+                
+                try {
+                    // Rimuovi tutti i dati dal localStorage
+                    localStorage.removeItem('completedCards');
+                    console.log('✅ Rimosso completedCards dal localStorage');
+                    
+                    // Rimuovi tutti i cookie relativi al gioco
+                    setCookie('completedCards', '', -1);
+                    console.log('✅ Rimosso cookie completedCards');
+                    
+                    // Rimuovi tutte le classi completed dalle carte
+                    document.querySelectorAll('.product-card.completed').forEach(card => {
+                        card.classList.remove('completed');
+                    });
+                    console.log('✅ Rimosse tutte le classi completed dalle carte');
+                    
+                    // Mostra messaggio di conferma
+                    alert('✅ Tutti i dati sono stati cancellati! La pagina verrà ricaricata.');
+                    
+                    // Ricarica la pagina per ripristinare lo stato iniziale
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1000);
+                    
+                } catch (error) {
+                    console.error('❌ Errore durante il reset:', error);
+                    alert('❌ Si è verificato un errore durante la cancellazione dei dati.');
+                }
+            }
         }
         
         // Funzioni per gestire i cookie
