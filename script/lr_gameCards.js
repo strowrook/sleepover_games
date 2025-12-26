@@ -1,8 +1,8 @@
 const gameCards = [
   {
-    "question": "Preferiresti vivere in una città caotica ma piena di vita o in un paesino tranquillo ma noioso?",
-    "left": "Città caotica",
-    "right": "Paesino tranquillo"
+    "question": "Preferiresti vivere in:",
+    "left": "Città caotica piena di vita",
+    "right": "Paesino tranquillo noioso"
   },
   {
     "question": "Quando cade qualocsa per terra",
@@ -15,7 +15,7 @@ const gameCards = [
     "right": "Persona normale ma affascinante"
   },
   {
-    "question": "Preferiresti perdere la capacità di mentire o credere sempre a qualsiasi bugia ti raccontano?",
+    "question": "Preferiresti",
     "left": "Perdere la capacità di mentire",
     "right": "Credere sempre alle bugie"
   },
@@ -40,7 +40,7 @@ const gameCards = [
     "right": "Vai a sentimento"
   },
   {
-    "question": "Nell-amicizia conta di più",
+    "question": "Nell'amicizia conta di più",
     "left": "Presenza",
     "right": "Lealtà"
   },
@@ -55,14 +55,14 @@ const gameCards = [
     "right": "Ragione"
   },
   {
-    "question": "Preferiresti essere molto bello/a ma stupido/a o brutto/a ma geniale?",
+    "question": "Preferiresti essere",
     "left": "Bello/a ma stupido/a",
     "right": "Brutto/a ma geniale"
   },
   {
-    "question": "Ti attrae di più",
-    "left": "Il mistero",
-    "right": "La sicurezza"
+    "question": "In una persona sei attratta/o di più",
+    "left": "Dal mistero",
+    "right": "Dalla sicurezza"
   },
   {
     "question": "Karaoke",
@@ -70,7 +70,7 @@ const gameCards = [
     "right": "Tutta la sera al microfono"
   },
   {
-    "question": "Una vacanza sugli scii",
+    "question": "In settimana bianca",
     "left": "Solo sulle piste",
     "right": "A base di fonduta e vino bianco"
   },
@@ -90,9 +90,9 @@ const gameCards = [
     "right": "Carta igienica"
   },
   {
-    "question": "Preferiresti essere il/la più bello/a del mondo ma solo per un giorno, o mediamente bello/a per tutta la vita?",
-    "left": "Il più bello per un giorno",
-    "right": "Mediamente bello per tutta la vita"
+    "question": "Sulle patatine",
+    "left": "Salse sparse ovunque",
+    "right": "Salse nell'angolo"
   },
   {
     "question": "Se dovessi scegliere tra avere una memoria fotografica o dimenticare tutto il male ricevuto, cosa prendi?",
@@ -105,9 +105,9 @@ const gameCards = [
     "right": "In un igloo"
   },
   {
-    "question": "Se potessi essere immortale ma solo watching others die, lo faresti?",
-    "left": "Sì, lo farei",
-    "right": "No, preferisco morire"
+    "question": "Nella tazza",
+    "left": "Prima latte e poi cereali",
+    "right": "Prima cereali e poi latte"
   },
   {
     "question": "Preferiresti essere povero ma amato o ricco ma solo?",
@@ -126,11 +126,11 @@ const gameCards = [
   },
   {
     "question": "Mentre sei al bar",
-    "left": "Questi drink li pag io",
+    "left": "Offro io!",
     "right": "Ho dimenticato il portafogli"
   },
   {
-    "question": "Preferiresti vivere in un mondo senza colori o senza suoni?",
+    "question": "Preferiresti vivere in un mondo",
     "left": "Senza colori",
     "right": "Senza suoni"
   },
@@ -140,9 +140,9 @@ const gameCards = [
     "right": "Relazione buona ma infinita"
   },
   {
-    "question": "Qual è la cosa più egoista che hai mai fatto?",
-    "left": "Racconto l'egoismo",
-    "right": "Non ho mai fatto nulla di egoista"
+    "question": "Se tu fossi un cuoco saresti",
+    "left": "Un cuoco gourmet",
+    "right": "Un cuoco da trattoria"
   },
   {
     "question": "Se potessi cancellare una persona dalla tua vita, lo faresti?",
@@ -170,7 +170,7 @@ const gameCards = [
     "right": "Futuro distopico"
   },
   {
-    "question": "Preferiresti essere il/la più bravo/a in qualcosa che odii o mediocre in qualcosa che ami?",
+    "question": "Preferiresti essere",
     "left": "Bravo in qualcosa che odio",
     "right": "Mediocre in qualcosa che amo"
   },
@@ -190,9 +190,9 @@ const gameCards = [
     "right": "Serata intima con pochi amici"
   },
   {
-    "question": "Preferiresti essere invidiato o compassionato?",
-    "left": "Invidato",
-    "right": "Compassionato"
+    "question": "Serie TV",
+    "left": "Tutto in famiglia",
+    "right": "La vita secondo Jim"
   },
   {
     "question": "Se dovessi scegliere tra perdere la vista o perdere l'udito, cosa scegli?",
@@ -210,7 +210,7 @@ const gameCards = [
     "right": "Invisibilità"
   },
   {
-    "question": "Proposito per l-anno nuovo",
+    "question": "Proposito per l'anno nuovo",
     "left": "Mangiare più sano",
     "right": "Fare più movimento"
   },
@@ -235,7 +235,7 @@ const gameCards = [
     "right": "Stupido ma amato"
   },
   {
-    "question": "Rinunciare per sempre a ",
+    "question": "Rinunciare per sempre a",
     "left": "Farti la doccia",
     "right": "Lavarti i denti"
   },
@@ -270,9 +270,9 @@ const gameCards = [
     "right": "No, non altererei la storia"
   },
   {
-    "question": "Preferiresti essere molto famoso per un giorno o poco conosciuto ma felice per tutta la vita?",
-    "left": "Famoso per un giorno",
-    "right": "Poco conosciuto ma felice"
+    "question": "Meglio un giorno in veste di",
+    "left": "Vladimir Putin",
+    "right": "Benjamin Netanyahu"
   },
   {
     "question": "Se dovessi scegliere tra perdere tutti i tuoi capelli o perdere tutti i tuoi denti, cosa scegli?",
@@ -280,9 +280,9 @@ const gameCards = [
     "right": "Perdere tutti i denti"
   },
   {
-    "question": "Qual è la cosa più coraggiosa che hai mai fatto?",
-    "left": "Racconto il coraggio",
-    "right": "Non ho mai fatto nulla di coraggioso"
+    "question": "Preferiresti impiegare i tuoi risparmi",
+    "left": "Donandoli alla Telethon",
+    "right": "Farti un viaggio che avevi sempre desiderato"
   },
   {
     "question": "Se potessi avere una conversazione con chiunque al mondo, morto o vivo, chi sceglieresti?",
@@ -300,9 +300,9 @@ const gameCards = [
     "right": "Dimenticare tutto il dolore"
   },
   {
-    "question": "Qual è la cosa più generosa che hai mai fatto per uno sconosciuto?",
-    "left": "Racconto la generosità",
-    "right": "Non ho mai fatto nulla di generoso"
+    "question": "Scegli il gelato",
+    "left": "Alla frutta",
+    "right": "Alle creme"
   },
   {
     "question": "Se potessi viaggiare gratis ovunque per un anno, dove andresti prima?",
@@ -320,14 +320,14 @@ const gameCards = [
     "right": "Perdere l'udito"
   },
   {
-    "question": "Qual è la bugia più Elaborata che hai mai costruito?",
-    "left": "Racconto la bugia",
-    "right": "Non ho mai mentito Elaboratamente"
+    "question": "Preferiresti dire a 100 bambini che Babbo Natale non esiste o fare Babbo Natale a loro per 10 anni?",
+    "left": "Dire che non esiste",
+    "right": "Fare Babbo Natale per 10 anni"
   },
   {
-    "question": "Se potessi avere la certezza che qualcuno ti ama davvero per tutta la vita, lo faresti?",
-    "left": "Sì, lo farei",
-    "right": "No, preferisco l'incertezza"
+    "question": "Sei l'assistente cattivo di",
+    "left": "Crudelia Demon",
+    "right": "Malefica"
   },
   {
     "question": "Preferiresti essere l'unico a conoscere un segreto importante o condividerlo con tutti?",
@@ -340,9 +340,9 @@ const gameCards = [
     "right": "Perdere tutti i ricordi d'infanzia"
   },
   {
-    "question": "Qual è la cosa più rischiosa che hai mai fatto?",
-    "left": "Racconto il rischio",
-    "right": "Non ho mai fatto nulla di rischioso"
+    "question": "Saga fantasy preferita",
+    "left": "Harry Potter",
+    "right": "Il Signore degli Anelli"
   },
   {
     "question": "Se potessi vivere in un mondo fantasy magico o nel futuro tecnologico, cosa scegli?",
@@ -350,19 +350,19 @@ const gameCards = [
     "right": "Futuro tecnologico"
   },
   {
-    "question": "Preferiresti essere amato da tutti ma non avere veri amici o avere pochi veri amici ma essere ignorato da tutti gli altri?",
-    "left": "Amato da tutti ma senza veri amici",
-    "right": "Pochi veri amici ma ignorato dagli altri"
+    "question": "Preferiresti",
+    "left": "Essere amato da tutti ma non avere veri amici",
+    "right": "Avere pochi veri amici ma essere ignorato dagli altri"
   },
   {
-    "question": "Se dovessi scegliere tra avere sempre fame ma poter mangiare qualsiasi cosa o non aver mai fame ma poter mangiare solo cibo disgustoso, cosa prendi?",
-    "left": "Sempre fame ma cibo eccellente",
-    "right": "Mai fame ma cibo disgustoso"
+    "question": "Preferiresti avere un buono illimitato per mangiare al",
+    "left": "McDonald",
+    "right": "Burger King"
   },
   {
-    "question": "Qual è la cosa più stupida che hai mai fatto per dimostrare qualcosa a qualcuno?",
-    "left": "Racconto la stupidità",
-    "right": "Non ho mai fatto nulla di stupido"
+    "question": "Preferiresti bere un caffè con",
+    "left": "Adolf Hitler",
+    "right": "Iosif Stalin"
   },
   {
     "question": "Se potessi incontrare il tuo io del futuro o del passato, chi incontreresti?",
@@ -380,9 +380,9 @@ const gameCards = [
     "right": "Perdere la capacità di sognare"
   },
   {
-    "question": "Qual è la cosa più romantica che hai mai fatto?",
-    "left": "Racconto il romanticismo",
-    "right": "Non ho mai fatto nulla di romantico"
+    "question": "A chi affideresti tuo figlio per 2 ore di babysitting?",
+    "left": "Giorgia Meloni",
+    "right": "Elly Schlein"
   },
   {
     "question": "Se potessi avere una relazione perfetta ma breve o una relazione buona ma che dura tutta la vita, cosa scegli?",
@@ -400,12 +400,12 @@ const gameCards = [
     "right": "Viaggiare nel tempo"
   },
   {
-    "question": "Qual è la cosa più crudele che hai mai fatto a un animale?",
-    "left": "Racconto la crudeltà",
-    "right": "Non ho mai fatto nulla di crudele agli animali"
+    "question": "Animale da compagnia",
+    "left": "Cane",
+    "right": "Gatto"
   },
   {
-    "question": "Se potessi salvare una persona o mille persone, cosa sceglieresti?",
+    "question": "Se potessi salvare una persona speciale o mille persone, cosa sceglieresti?",
     "left": "Salvare una persona speciale",
     "right": "Salvare mille persone"
   },
@@ -420,9 +420,9 @@ const gameCards = [
     "right": "Perdere la creatività"
   },
   {
-    "question": "Qual è la cosa più vergognosa che hai mai fatto per gelosia?",
-    "left": "Racconto la vergogna",
-    "right": "Non ho mai fatto nulla per gelosia"
+    "question": "Mentre dormi",
+    "left": "Pancia su",
+    "right": "Pancia giù"
   },
   {
     "question": "Se potessi avere una conversazione con Dio, cosa gli chiederesti?",
@@ -440,19 +440,14 @@ const gameCards = [
     "right": "Perdere la memoria"
   },
   {
-    "question": "Qual è la bugia più Elaborata che hai mai costruito per coprire una bugia?",
-    "left": "Racconto la bugia a cascata",
-    "right": "Non ho mai fatto bugie a cascata"
+    "question": "Estathé",
+    "left": "Limone",
+    "right": "Pesca"
   },
   {
-    "question": "Se potessi vivere in un mondo dove tutto è perfetto ma artificiale o in un mondo imperfetto ma naturale, cosa scegli?",
-    "left": "Mondo perfetto ma artificiale",
-    "right": "Mondo imperfetto ma naturale"
-  },
-  {
-    "question": "Preferiresti essere ammirato per le tue capacità o amato per chi sei?",
+    "question": "Preferiresti essere ammirato per le tue capacità o amato per ciò che sei?",
     "left": "Ammirato per le capacità",
-    "right": "Amato per chi sono"
+    "right": "Amato per ciò che sono"
   },
   {
     "question": "Se dovessi scegliere tra perdere tutti i tuoi soldi o perdere la tua identità, cosa scegli?",
@@ -460,9 +455,9 @@ const gameCards = [
     "right": "Perdere la mia identità"
   },
   {
-    "question": "Qual è la cosa più coraggiosa che hai mai fatto per amore?",
-    "left": "Racconto il coraggio",
-    "right": "Non ho mai fatto nulla di coraggioso per amore"
+    "question": "Il maxibon si inizia a mangiare dal",
+    "left": "Biscotto",
+    "right": "Cioccolato"
   },
   {
     "question": "Se potessi avere una seconda possibilità con il tuo primo amore, la prenderesti?",
@@ -470,7 +465,7 @@ const gameCards = [
     "right": "No, il passato è passato"
   },
   {
-    "question": "Preferiresti essere molto talentuoso in qualcosa che odii o mediocre in qualcosa che ami?",
+    "question": "Preferiresti essere:",
     "left": "Talentuoso in qualcosa che odio",
     "right": "Mediocre in qualcosa che amo"
   },
@@ -480,9 +475,9 @@ const gameCards = [
     "right": "Essere sempre perdonato"
   },
   {
-    "question": "Qual è la cosa più imbarazzante che hai mai detto a qualcuno che ti piaceva?",
-    "left": "Racconto l'imbarazzo",
-    "right": "Non ho mai detto nulla di imbarazzante"
+    "question": "La spiaggia",
+    "left": "Sabbia",
+    "right": "Scogli"
   },
   {
     "question": "Se potessi cancellare una persona dalla tua vita ma guadagnarci qualcosa di importante, lo faresti?",
