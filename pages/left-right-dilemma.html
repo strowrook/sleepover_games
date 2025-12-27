@@ -609,6 +609,69 @@
             transform: scale(1.1);
         }
 
+        /* Indicatore Turno */
+        .turn-indicator {
+            position: fixed;
+            top: 10rem;
+            left: 5rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            color: white;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            animation: fadeInUp 0.8s ease-out;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .turn-indicator.hidden {
+            display: none;
+        }
+
+        .turn-text {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .turn-player-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 1; 
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.8; 
+                transform: scale(1.05);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .turn-indicator {
+                top: 6rem;
+                left: 0.5rem;
+                right: 0.5rem;
+                margin: 0 auto;
+                max-width: fit-content;
+            }
+        }
+
         /* Animazioni */
         @keyframes fadeInUp {
             from {
@@ -679,6 +742,15 @@
     <button class="back-button" onclick="goBack()">
         <i class="fas fa-arrow-left"></i>
     </button>
+    
+    <!-- Indicatore Turno -->
+    <div class="turn-indicator hidden" id="turnIndicator">
+        <div class="turn-text">
+            <i class="fas fa-user-clock"></i>
+            <span>Turno del</span>
+            <span class="turn-player-badge" id="currentPlayerName"></span>
+        </div>
+    </div>
     
     <!-- Header -->
     <header class="header">
@@ -769,7 +841,8 @@
             cards: [],
             currentRound: 1,
             pyramidCards: [],
-            scores: {}
+            scores: {},
+            currentPlayer: 0 // Indice del giocatore corrente
         };
 
         // Colori per i giocatori (accessibili per daltonici)
@@ -849,6 +922,7 @@
                         gameState.scores = state.scores || {};
                         gameState.currentRound = state.currentRound || 1;
                         gameState.pyramidCards = state.pyramidCards || [];
+                        gameState.currentPlayer = state.currentPlayer || 0;
                         
                         console.log(`📋 Stato ripristinato:`, {
                             cards: gameState.cards.length,
@@ -889,8 +963,45 @@
                 scores: gameState.scores,
                 currentRound: gameState.currentRound,
                 remainingCards: gameState.cards,
-                pyramidCards: gameState.pyramidCards
+                pyramidCards: gameState.pyramidCards,
+                currentPlayer: gameState.currentPlayer
             }));
+        }
+
+        // Mostra l'indicatore del turno
+        function showTurnIndicator() {
+            const turnIndicator = document.getElementById('turnIndicator');
+            turnIndicator.classList.remove('hidden');
+            updateCurrentPlayerDisplay();
+        }
+
+        // Nascondi l'indicatore del turno
+        function hideTurnIndicator() {
+            const turnIndicator = document.getElementById('turnIndicator');
+            turnIndicator.classList.add('hidden');
+        }
+
+        // Aggiorna la visualizzazione del giocatore corrente
+        function updateCurrentPlayerDisplay() {
+            if (gameState.players && gameState.players.length > 0) {
+                const currentPlayerName = document.getElementById('currentPlayerName');
+                const currentPlayer = gameState.players[gameState.currentPlayer];
+                const playerColor = gameState.playerColors && gameState.playerColors[gameState.currentPlayer] 
+                    ? gameState.playerColors[gameState.currentPlayer] 
+                    : availableColors[gameState.currentPlayer % availableColors.length];
+                
+                currentPlayerName.textContent = currentPlayer;
+                currentPlayerName.style.backgroundColor = playerColor;
+            }
+        }
+
+        // Passa al turno successivo
+        function nextTurn() {
+            if (gameState.players && gameState.players.length > 0) {
+                gameState.currentPlayer = (gameState.currentPlayer + 1) % gameState.players.length;
+                updateCurrentPlayerDisplay();
+                saveGameState();
+            }
         }
 
         // Aggiungi un nuovo giocatore
@@ -1051,6 +1162,7 @@
             gameState.playerColors = playerColorsData; // Salva i colori scelti
             gameState.currentRound = 1;
             gameState.scores = {};
+            gameState.currentPlayer = 0; // Reset al primo giocatore
             
             // Inizializza punteggi a 0
             players.forEach(player => {
@@ -1069,6 +1181,7 @@
             document.querySelector('.header').classList.add('hidden');
             displayPlayers();
             generatePyramid(false); // Rigenera la piramide con le carte salvate (non è un nuovo round)
+            showTurnIndicator(); // Mostra l'indicatore del turno
         }
 
         // Mostra lista giocatori
@@ -1295,6 +1408,10 @@
             // Incrementa il round e genera nuova piramide
             gameState.currentRound++;
             generatePyramid(true); // Passa true per indicare che è un nuovo round
+            
+            // Passa automaticamente al turno successivo
+            nextTurn();
+            
             saveGameState();
             
             // Nascondi il pulsante dopo aver generato una nuova piramide
@@ -1317,7 +1434,8 @@
                     cards: [],
                     currentRound: 1,
                     pyramidCards: [],
-                    scores: {}
+                    scores: {},
+                    currentPlayer: 0
                 };
                 
                 // Pulisci interfaccia
