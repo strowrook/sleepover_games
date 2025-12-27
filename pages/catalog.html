@@ -85,9 +85,9 @@
 
         /* Container principale */
         .container {
-            max-width: 1200px;
+            max-width: 95vw;
             margin: 0 auto;
-            padding: 1rem;
+            padding: 1.5rem;
         }
 
         /* Sezioni catalogo */
@@ -121,7 +121,7 @@
         .products-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
+            gap: 2.5rem;
             margin-top: 2rem;
         }
 
@@ -133,7 +133,7 @@
             background-position: center;
             background-repeat: no-repeat;
             border-radius: 20px;
-            padding: 1.5rem;
+            padding: 2.5rem;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             transition: all 0.3s ease;
@@ -142,6 +142,11 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
         }
         
         /* Overlay scuro per leggibilità del testo */
@@ -750,6 +755,55 @@
             }
         }
 
+        /* Media queries per schermi molto grandi */
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 90vw;
+                padding: 2rem;
+            }
+            
+            .products-grid {
+                gap: 3rem;
+            }
+            
+            .product-card {
+                padding: 3rem;
+                min-height: 320px;
+            }
+            
+            .product-icon {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (min-width: 1800px) {
+            .container {
+                max-width: 85vw;
+                padding: 2.5rem;
+            }
+            
+            .products-grid {
+                gap: 3.5rem;
+            }
+            
+            .product-card {
+                padding: 3.5rem;
+                min-height: 350px;
+            }
+            
+            .product-icon {
+                font-size: 4rem;
+            }
+            
+            .product-title {
+                font-size: 1.5rem;
+            }
+            
+            .product-description {
+                font-size: 1rem;
+            }
+        }
+
         /* Responsiveness */
         @media (max-width: 768px) {
             .container {
@@ -759,6 +813,11 @@
             .products-grid {
                 grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
                 gap: 1.5rem;
+            }
+            
+            .product-card {
+                padding: 2rem;
+                min-height: 250px;
             }
             
             .back-button {
@@ -775,7 +834,8 @@
             }
             
             .product-card {
-                padding: 1rem;
+                padding: 1.5rem;
+                min-height: 220px;
             }
 
             .fortune-wheel-button {
@@ -925,7 +985,7 @@
                 <p class="product-description">Curtigghio e Schiticchio</p>
             </div>
             
-            <div class="product-card" id="card-1" data-page="carte-contro-perdizione.html">
+            <div class="product-card" id="card-1" data-page="https://ccp.strowrook.cc">
                 <div class="product-icon">🎴</div>
                 <h3 class="product-title">Carte Contro la Perdizione</h3>
                 <p class="product-description">Gioco di carte diabolico</p>
